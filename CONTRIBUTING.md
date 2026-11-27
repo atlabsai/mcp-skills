@@ -51,7 +51,7 @@ skills/<skill>/
    the same name differ, so edit one and copy it over the others. The shared
    guides today:
    - `story-context.md`: how to read a story before changing a shot. Every
-     `atlabs-story-*` skill (motion, picture, lip sync, voice) copies it.
+     `atlabs-story-*` skill (cast, motion, picture, lip sync, voice) copies it.
    - `prompting.md`: how to write a motion prompt. Every skill that makes
      motion copies it.
    - `image-prompting.md`: how to write an image prompt. Every skill that
