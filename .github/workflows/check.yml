@@ -1,0 +1,19 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Names, description lengths, and shared guides in sync.
+      - run: python3 scripts/check.py
+      # The zips build for every skill.
+      - run: python3 scripts/build_zips.py

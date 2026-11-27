@@ -1,0 +1,17 @@
+{
+  "name": "atlabs",
+  "owner": {
+    "name": "Atlabs",
+    "url": "https://atlabs.ai"
+  },
+  "metadata": {
+    "description": "Atlabs skills for your AI assistant. Each one teaches it a job in Atlabs, like making an AI video or animating a scene in your story, so it picks the right tool and checks your files and story first. Needs the Atlabs connector (mcp.atlabs.ai)."
+  },
+  "plugins": [
+    {
+      "name": "atlabs",
+      "source": "./",
+      "description": "Atlabs skills for your AI assistant. Each one teaches it a job in Atlabs, like making an AI video or animating a scene in your story, so it picks the right tool and checks your files and story first. Needs the Atlabs connector (mcp.atlabs.ai)."
+    }
+  ]
+}
