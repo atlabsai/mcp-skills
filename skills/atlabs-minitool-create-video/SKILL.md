@@ -86,8 +86,9 @@ Leave `model` out: Atlabs picks its default. Name a model only when the user
 asked for one, or when the first call says the default can't take the files
 and names models that can.
 
-Call `list_models(tool="generate_video")` once. Only promise the durations,
-aspect ratios, resolutions and audio the model lists. A duration between two
+Call `list_models(tool="generate_video")` once. Note the default model's
+`title` and `description` (what it is good at): the proposal names it. Only
+promise the durations, aspect ratios, resolutions and audio the model lists. A duration between two
 of its lengths runs, and is charged, as the next one up: say so before the call.
 
 If the files don't fit, the call says how to fix them (trim, upscale,
@@ -104,8 +105,12 @@ Read `references/prompting.md` before writing one. In short:
 
 ### Step 6: Confirm, run and deliver
 
-1. Say in one or two lines what the user will get and wait for yes. This
-   confirms the request, not the model or the price.
+1. Say in a few lines what the user will get and wait for yes. Always name
+   the model by its `title`, with what it is good at, and one or two other
+   models from `list_models` that fit the request better in some way (longer,
+   native audio, cheaper), so the user can switch: "Model: <title>, <what it is
+   good at>. Prefer <other title> (<why>)?" A plain yes keeps the default; the
+   user doesn't have to pick. This confirms the request, not the price.
 2. Call `generate_video`. It charges at once and returns a `request_id`.
 3. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop; when it says stop, tell the user the clip
@@ -125,7 +130,8 @@ Actions:
 2. Open its `url` and look: an older woman smiling at a kitchen table.
 3. `list_models(tool="generate_video")` → check the default takes a start frame, and which durations it offers.
 4. Confirm: "A 5 second clip of your photo: she smiles and looks up, with a
-   slow push in. Go ahead?" → user says yes.
+   slow push in. Model: the default's title and what it is good at, plus one
+   alternative that fits. Go ahead?" → user says yes.
 5. `generate_video` with `start_frame_media_id` and the prompt "She looks up
    from the table and smiles warmly, a strand of hair moving in a light
    breeze. Slow push in, soft morning light."

@@ -103,7 +103,11 @@ Send one message with:
 2. **The motion** in plain words, and one line on why it fits.
 3. **The exact prompt.**
 4. **The references** by name ("Mia's portrait").
-5. **The settings** the user hasn't given, with choices and the default
+5. **The model**, always named by its `title` with what it is good at (its
+   `description` in `list_models`), and one or two others that fit this shot
+   (longer, end frame, more references): "Model: <title>, <what it is good at>
+   (default). Or <other title> (<why>)?"
+6. **The settings** the user hasn't given, with choices and the default
    marked: "Duration: 5s or 10s (default 5s)?". A setting they leave to you
    takes your suggestion.
 
@@ -138,6 +142,7 @@ Actions:
    "Finn, the small orange fox with a white-tipped tail, stops and looks up,
    ears perking up and tail wagging. The camera tilts up slowly to a red scarf
    fluttering on an oak branch. Soft morning light, gentle and playful."
+   Model: the default named by its title, with one alternative that fits.
    Settings asked: duration (suggest the scene's 5s), audio off (voiceover).
 6. User says "yes" → `scene_edit_motion` → `get_result`.
 
