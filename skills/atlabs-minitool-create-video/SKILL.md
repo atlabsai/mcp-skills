@@ -21,8 +21,11 @@ server's name in front (for example `Atlabs:generate_video`).
 
 - The Atlabs server sends its own rules with every tool. Where this skill and
   the server disagree, follow the server.
-- Every generation spends the user's credits. Say what you will make and wait
-  for a yes before the first paid call.
+- Every generation spends the user's credits. Show the enhanced prompt and
+  wait for a yes before the first paid call; afterwards report the exact
+  credits used and left.
+- The prompt is the biggest quality lever. Build it with the user (step 5):
+  ask for what's missing, then enhance their idea; never send their raw words.
 - Never call `generate_video` again to retry a slow run: that charges a second
   run. Keep calling `get_result` with the first `request_id`.
 - Never show file URLs or ids to the user unless they ask for a link.
@@ -86,33 +89,52 @@ Leave `model` out: Atlabs picks its default. Name a model only when the user
 asked for one, or when the first call says the default can't take the files
 and names models that can.
 
-Call `list_models(tool="generate_video")` once. Only promise the durations,
-aspect ratios, resolutions and audio the model lists. A duration between two
+Call `list_models(tool="generate_video")` once. Note the default model's
+`title` and `description` (what it is good at): the proposal names it. Only
+promise the durations, aspect ratios, resolutions and audio the model lists. A duration between two
 of its lengths runs, and is charged, as the next one up: say so before the call.
 
 If the files don't fit, the call says how to fix them (trim, upscale,
 reframe). Fix them yourself; only a trim needs the user, to choose the part.
 
-### Step 5: Write the motion prompt
+### Step 5: Build the prompt with the user
 
-Read `references/prompting.md` before writing one. In short:
+Read `references/prompting.md`, "Enhancing the user's idea". Then:
 
-- Say what moves, not only what is in the frame.
-- One main action per clip.
-- With a start frame, describe only the movement and the camera, not the picture.
-- Name one camera move: slow push in, orbit left, handheld follow, static.
+1. **Find what's missing.** A good prompt has five parts: subject, what moves,
+   camera, setting and light, pace and mood. Mark which the user already gave.
+2. **Offer options for what's missing,** in the proposal (step 6), never as a
+   separate round of questions. For each missing part that matters (usually
+   what moves, the camera, and the mood), give 2 or 3 concrete options taken
+   from the picture, best first. Don't ask about a part the user already gave.
+3. **Write the enhanced prompt** from the best options: one main action, one
+   named camera move, light and mood. With a start frame, describe only the
+   movement and the camera, not the picture.
+4. **When the user picks or edits** ("2", "drone shot", "make it festive"),
+   rewrite the prompt with their choice and use it.
 
-### Step 6: Confirm, run and deliver
+### Step 6: Propose, run and deliver
 
-1. Say in one or two lines what the user will get and wait for yes. This
-   confirms the request, not the model or the price.
-2. Call `generate_video`. It charges at once and returns a `request_id`.
-3. Call `get_result` with that `request_id` until it is done. Its answer says
+1. **Send one proposal** and wait for the user's reply:
+   - **Length and shape:** duration and aspect ratio.
+   - **Options** for each missing part (step 5), best first.
+   - **The enhanced prompt**, written from the best options.
+   - **Model:** "Model: [default title], [what it is good at]. Prefer
+     [other title] ([why])?", filled in from `list_models`.
+   - **Credits:** "This uses Atlabs credits; I'll tell you exactly how many,
+     and what's left, as soon as it starts."
+
+   A plain yes runs the proposal as it is; a pick or an edit updates the
+   prompt first.
+2. Call `generate_video`. It charges at once. Its answer has `credits_required`
+   (what this run costs) and `credits_balance` (what's left), and a `request_id`.
+3. Tell the user the cost right away: "Started: [credits_required] credits,
+   [credits_balance] left."
+4. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop; when it says stop, tell the user the clip
    will appear in their Atlabs library.
-4. In one line, say what was made, the model and options used, and the
-   credits spent. Offer 2 or 3 next steps: upscale, reframe for another
-   platform, or put it in a story.
+5. In one line, say what was made and the model and options used. Offer 2 or
+   3 next steps: upscale, reframe for another platform, or put it in a story.
 
 ## Examples
 
@@ -124,14 +146,19 @@ Actions:
 1. `upload_from_browser`, then `get_upload_result` → the photo's `media_id`.
 2. Open its `url` and look: an older woman smiling at a kitchen table.
 3. `list_models(tool="generate_video")` → check the default takes a start frame, and which durations it offers.
-4. Confirm: "A 5 second clip of your photo: she smiles and looks up, with a
-   slow push in. Go ahead?" → user says yes.
-5. `generate_video` with `start_frame_media_id` and the prompt "She looks up
-   from the table and smiles warmly, a strand of hair moving in a light
-   breeze. Slow push in, soft morning light."
-6. `get_result` until done.
+4. Propose: "A 5 second clip. What moves: 1) she looks up and smiles
+   (best), 2) she laughs, 3) a gentle breeze in her hair. Camera: 1) slow push
+   in (best), 2) static, 3) slow orbit. Mood: warm and nostalgic. Prompt: 'She
+   looks up from the table and smiles warmly, a strand of hair moving in a
+   light breeze. Slow push in, soft morning light, warm and nostalgic.' Model:
+   the default's title, plus one alternative. Credits: shown as it starts."
+5. User says "2 for the camera" → the prompt now ends "Static camera, soft
+   morning light, warm and nostalgic."
+6. `generate_video` with `start_frame_media_id` and that prompt → "Started:
+   [credits_required] credits, [credits_balance] left."
+7. `get_result` until done.
 
-Result: a 5 second clip in the user's library, with the model and credits reported.
+Result: a 5 second clip in the user's library, built from the user's choices.
 
 **Example 2: a clip from an idea only**
 

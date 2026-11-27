@@ -2,6 +2,7 @@
 
 ## Contents
 
+- Enhancing the user's idea
 - The shape of a good prompt
 - Rules that matter most
 - Camera vocabulary
@@ -12,6 +13,48 @@
 Video models turn the prompt into movement over a few seconds. They do best
 with a clear subject, one action, a named camera move and a mood. They do
 worst with a paragraph that describes a photograph.
+
+## Enhancing the user's idea
+
+Users give a rough idea ("animate this", "make it cinematic"). Turn it into a
+full prompt with them, never by sending their words as they are.
+
+**1. Check the five parts.** A good prompt has all of them:
+
+| Part | Question it answers | Taken from |
+|---|---|---|
+| Subject | Who or what is in it? | the picture, the cast |
+| What moves | What happens? | the user, or options you offer |
+| Camera | How does the view move? | the user, or options you offer |
+| Setting and light | Where, what time, what light? | the picture |
+| Pace and mood | How should it feel? | the user, the story, or options you offer |
+
+**2. Offer options for the parts the user didn't give.** Two or three each,
+concrete and taken from what is in the picture, best first. Not "what camera
+do you want?" but "1) slow push in to the mandap, 2) drone rise over the canal,
+3) slow pan across the palms". Offer options only for what moves, the camera
+and the mood; read the subject, setting and light from the picture yourself.
+
+**3. Write the prompt from the choices.** One main action, one camera move,
+then light and mood. A pick ("2") or an edit ("more festive") changes only
+that part of the prompt.
+
+**Example.** The user picks a vertical photo of a Kerala village and says
+"animate this".
+
+- From the picture: coconut palms, a canal, a decorated wedding mandap,
+  paddy fields behind, bright daylight.
+- Options offered:
+  - What moves: 1) palms sway and the canal ripples (best), 2) garlands on
+    the mandap flutter, 3) a small boat drifts down the canal.
+  - Camera: 1) slow push in to the mandap (best), 2) drone rise over the
+    canal, 3) slow pan across the palms.
+  - Mood: 1) calm and peaceful (best), 2) festive, 3) cinematic.
+- The user answers "2 for camera, festive".
+- Prompt: "Coconut palms sway in a light breeze and the canal water ripples
+  and sparkles, garlands on the decorated wedding mandap fluttering gently.
+  The camera rises slowly over the canal like a drone, revealing the paddy
+  fields behind. Bright daylight, festive and joyful."
 
 ## The shape of a good prompt
 
