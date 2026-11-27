@@ -108,9 +108,10 @@ Read `references/prompting.md` before writing one. In short:
 1. Say in a few lines what the user will get and wait for yes. Always name
    the model by its `title`, with what it is good at, and one or two other
    models from `list_models` that fit the request better in some way (longer,
-   native audio, cheaper), so the user can switch: "Model: <title>, <what it is
-   good at>. Prefer <other title> (<why>)?" A plain yes keeps the default; the
-   user doesn't have to pick. This confirms the request, not the price.
+   native audio, cheaper), so the user can switch: "Model: [default title],
+   [what it is good at]. Prefer [other title] ([why])?", filled in from
+   `list_models`. A plain yes keeps the default; the user doesn't have to
+   pick. This confirms the request, not the price.
 2. Call `generate_video`. It charges at once and returns a `request_id`.
 3. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop; when it says stop, tell the user the clip

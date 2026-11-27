@@ -105,8 +105,9 @@ Send one message with:
 4. **The references** by name ("Mia's portrait").
 5. **The model**, always named by its `title` with what it is good at (its
    `description` in `list_models`), and one or two others that fit this shot
-   (longer, end frame, more references): "Model: <title>, <what it is good at>
-   (default). Or <other title> (<why>)?"
+   (longer, end frame, more references): "Model: [default title], [what it
+   is good at] (default). Or [other title] ([why])?", filled in from
+   `list_models`.
 6. **The settings** the user hasn't given, with choices and the default
    marked: "Duration: 5s or 10s (default 5s)?". A setting they leave to you
    takes your suggestion.
