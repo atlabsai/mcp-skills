@@ -68,7 +68,7 @@ Read the images, don't imagine them. Open what the decision needs, no more:
 
 To see an image, open its `url` with whatever your app allows: download it and
 view it, or fetch it. If your app can't open a URL as an image, call
-`view_media` with the `media_id`s instead: up to 6 at once (this shot, the
+`view_media` with the `media_id`s instead: up to 4 at once (this shot, the
 neighbours, the portraits), free, and the user sees nothing. It hands you each
 image, or a video's first frame, to look at. Portraits work there too, so you
 can skip `show_media` if you'd rather not show them to the user.

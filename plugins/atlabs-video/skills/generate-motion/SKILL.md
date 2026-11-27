@@ -72,7 +72,7 @@ view it, or fetch it, whichever your app allows. Files the user attached in
 the chat you can already see.
 
 If your app can't open the URL, or it opens as text and not an image, call
-`view_media` with the file's `media_id` (up to 6 at once). It is free, the user
+`view_media` with the file's `media_id` (up to 4 at once). It is free, the user
 sees nothing, and it hands you each image (or a video's first frame) to look
 at. If that still doesn't reach you, don't guess at faces, products or places:
 ask the user what the picture shows and what should happen in it, in one short
