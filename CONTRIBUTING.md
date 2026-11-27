@@ -32,7 +32,7 @@ skills/<skill>/
    compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
    metadata:
      author: Atlabs
-     version: 0.2.0
+     version: 0.1.0
      mcp-server: atlabs
    ---
    ```
@@ -51,7 +51,7 @@ skills/<skill>/
    the same name differ, so edit one and copy it over the others. The shared
    guides today:
    - `story-context.md`: how to read a story before changing a shot. Every
-     `atlabs-story-*` skill (motion, picture, lip sync, voice) copies it.
+     `atlabs-story-*` skill (cast, motion, picture, lip sync, voice) copies it.
    - `prompting.md`: how to write a motion prompt. Every skill that makes
      motion copies it.
    - `image-prompting.md`: how to write an image prompt. Every skill that
@@ -80,7 +80,9 @@ covers in your own words, and check it picks the skill and follows its steps.
 
 ## Release
 
-Bump `version` in `.claude-plugin/plugin.json` (and in each changed skill's
-`metadata`), then publish a GitHub release, for example tag `v0.2.0`. The
-`release` workflow builds `atlabs.zip` and one zip per skill and attaches them.
+Versions stay at `0.1.0` (in `.claude-plugin/plugin.json` and every skill's
+`metadata`) until the maintainer decides on a new one; don't change them in a
+pull request. To release, publish a GitHub release with the maintainer's
+chosen tag. The `release` workflow builds `atlabs.zip` and one zip per skill
+and attaches them.
 To build them locally: `python3 scripts/build_zips.py` (into `dist/`).

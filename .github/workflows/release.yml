@@ -1,6 +1,6 @@
 name: release
 
-# Publish a GitHub release (e.g. tag v0.2.0) and this attaches the zips to it.
+# Publish a GitHub release and this attaches the zips to it.
 on:
   release:
     types: [published]
