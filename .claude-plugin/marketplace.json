@@ -10,7 +10,11 @@
     {
       "name": "atlabs-video",
       "source": "./plugins/atlabs-video",
-      "description": "Make AI video with Atlabs: standalone clips (image, text or references to video) and animating shots in Atlabs stories with motion that fits the story."
+      "description": "Make AI video with Atlabs: standalone clips (image, text or references to video) and animating shots in Atlabs stories with motion that fits the story.",
+      "skills": [
+        "./skills/generate-motion",
+        "./skills/story-shot-motion"
+      ]
     }
   ]
 }
