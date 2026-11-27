@@ -28,8 +28,11 @@ server's name in front (for example `Atlabs:scene_edit_motion`).
   the server disagree, follow the server.
 - A shot animated without its story looks wrong in the cut. Read the story and
   look at the pictures (steps 2 and 3) before proposing anything.
-- The settings are the user's call, because the clip changes their story.
-  Propose, then wait for a yes before calling `scene_edit_motion`.
+- The motion and settings are the user's call, because the clip changes their
+  story. Offer options, show the enhanced prompt, then wait for a yes before
+  calling `scene_edit_motion`. Afterwards report the exact credits used and left.
+- The prompt is the biggest quality lever. Build it with the user from the
+  story and the picture (step 4); never send their raw words.
 - Never call `scene_edit_motion` again to retry a slow run: that charges
   twice. Keep calling `get_result` with the first `request_id`.
 - Never show file URLs or ids to the user unless they ask for a link.
@@ -65,11 +68,20 @@ next scene, and the cast portraits, as "Look at the pictures" in
 (up to 4 `media_id`s), else ask the user. Don't describe a picture you
 haven't seen.
 
-### Step 4: Decide the motion and write the prompt
+### Step 4: Build the motion and the prompt with the user
 
-Use `references/scene-motion.md` to turn what you read into motion that fits
-the scene's position, its neighbours, the voiceover and the picture. Then
-write the prompt with `references/prompting.md`:
+1. **Work out the options.** With `references/scene-motion.md`, turn what you
+   read into 2 or 3 motion options for this shot, best first, each fitting the
+   scene's position, its neighbours, the voiceover and the picture. Give each
+   a camera move.
+2. **Find what's missing.** If the user already said what moves, the camera or
+   the mood, use it and don't offer options for that part.
+3. **Write the enhanced prompt** for the best option, with
+   `references/prompting.md` ("Enhancing the user's idea"). When the user picks
+   another option or edits ("2", "slower", "drone shot"), rewrite the prompt
+   with their choice.
+
+Prompt rules for story shots:
 
 - Don't mention the start frame; describe the movement in words.
 - Name who moves by what they are, every time.
@@ -100,8 +112,9 @@ Leave `model` out: Atlabs uses its default. Call
 Send one message with:
 
 1. **What changes:** "Scene 3, shot 1: the picture becomes a 5s clip."
-2. **The motion** in plain words, and one line on why it fits.
-3. **The exact prompt.**
+2. **The motion options** (step 4), best first, with one line on why the best
+   one fits the story.
+3. **The enhanced prompt** for the best option.
 4. **The references** by name ("Mia's portrait").
 5. **The model**, always named by its `title` with what it is good at (its
    `description` in `list_models`), and one or two others that fit this shot
@@ -111,17 +124,24 @@ Send one message with:
 6. **The settings** the user hasn't given, with choices and the default
    marked: "Duration: 5s or 10s (default 5s)?". A setting they leave to you
    takes your suggestion.
+7. **Credits:** "This uses Atlabs credits; I'll tell you exactly how many, and
+   what's left, as soon as it starts."
 
-A reply that changes something gets an updated proposal and a new yes.
+A plain yes runs the best option as proposed. A pick or an edit updates the
+prompt; a change to anything else (a setting, the shot) gets an updated
+proposal and a new yes.
 
 ### Step 7: Run and deliver
 
 1. Call `scene_edit_motion` with the `aroll_id`, frames, references, prompt
-   and confirmed settings. It charges at once and returns a `request_id`;
-   tell the user its `summary_for_user`.
-2. Call `get_result` with that `request_id` until it is done. Its answer says
+   and confirmed settings. It charges at once. Its answer has
+   `credits_required` (what this run costs), `credits_balance` (what's left),
+   `summary_for_user` and a `request_id`.
+2. Tell the user right away: its `summary_for_user`, and "[credits_required]
+   credits, [credits_balance] left."
+3. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop.
-3. In one line, say what changed, with the model and credits spent. If a
+4. In one line, say what changed and the model used. If a
    character speaks on screen in this scene, mention lip sync as a next step;
    don't run it unless asked.
 
@@ -138,16 +158,19 @@ Actions:
    right; scene 5 shows him jumping.
 3. Open the shot: the fox looks up at a red scarf on a branch.
 4. `list_models(tool="scene_edit_motion")` → the default takes a start frame.
-5. Propose: the fox's ears perk up and his tail wags, the camera tilts up to
-   the scarf fluttering; it's the story's turn, so a clear reveal. Prompt:
-   "Finn, the small orange fox with a white-tipped tail, stops and looks up,
-   ears perking up and tail wagging. The camera tilts up slowly to a red scarf
-   fluttering on an oak branch. Soft morning light, gentle and playful."
-   Model: the default named by its title, with one alternative that fits.
-   Settings asked: duration (suggest the scene's 5s), audio off (voiceover).
-6. User says "yes" → `scene_edit_motion` → `get_result`.
+5. Propose. Motion: 1) Finn's ears perk up and the camera tilts up to the
+   scarf (best: it's the story's turn, and the voiceover names the scarf),
+   2) slow push in on Finn's surprised face, 3) the scarf flutters while Finn
+   stays still. Prompt for 1: "Finn, the small orange fox with a white-tipped
+   tail, stops and looks up, ears perking up and tail wagging. The camera
+   tilts up slowly to a red scarf fluttering on an oak branch. Soft morning
+   light, gentle and playful." Model: the default named by its title, with one
+   alternative. Settings: duration (suggest the scene's 5s), audio off
+   (voiceover). Credits: shown as it starts.
+6. User says "yes" → `scene_edit_motion` → "Started: [credits_required]
+   credits, [credits_balance] left." → `get_result`.
 
-Result: scene 4's shot is now a 5 second clip; model and credits reported.
+Result: scene 4's shot is now a 5 second clip, with the credits reported.
 
 **Example 2: the whole story**
 
