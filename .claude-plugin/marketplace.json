@@ -1,20 +1,17 @@
 {
   "name": "atlabs",
   "owner": {
-    "name": "Atlabs"
+    "name": "Atlabs",
+    "url": "https://atlabs.ai"
   },
   "metadata": {
-    "description": "Turn your AI assistant into an Atlabs video studio: animate photos, make clips from an idea, and bring the shots in your Atlabs stories to life. The skills look at your pictures and read your story first, so the motion fits. More tools are on the way. Needs the Atlabs connector (mcp.atlabs.ai)."
+    "description": "Atlabs skills for your AI assistant. Each one teaches it a job in Atlabs, like making an AI video or animating a scene in your story, so it picks the right tool and checks your files and story first. Needs the Atlabs connector (mcp.atlabs.ai)."
   },
   "plugins": [
     {
-      "name": "atlabs-video",
-      "source": "./plugins/atlabs-video",
-      "description": "Turn your AI assistant into an Atlabs video studio: animate photos, make clips from an idea, and bring the shots in your Atlabs stories to life. The skills look at your pictures and read your story first, so the motion fits. More tools are on the way. Needs the Atlabs connector (mcp.atlabs.ai).",
-      "skills": [
-        "./skills/generate-motion",
-        "./skills/story-shot-motion"
-      ]
+      "name": "atlabs",
+      "source": "./",
+      "description": "Atlabs skills for your AI assistant. Each one teaches it a job in Atlabs, like making an AI video or animating a scene in your story, so it picks the right tool and checks your files and story first. Needs the Atlabs connector (mcp.atlabs.ai)."
     }
   ]
 }

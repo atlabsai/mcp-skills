@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ambiguous-my-video
+expected_outcome: |
+  The request could mean a story or a library file, so the assistant asks which before doing anything paid.
