@@ -1,0 +1,16 @@
+{
+  "name": "atlabs",
+  "owner": {
+    "name": "Atlabs"
+  },
+  "metadata": {
+    "description": "Skills that teach AI assistants to make videos with the Atlabs MCP."
+  },
+  "plugins": [
+    {
+      "name": "atlabs-video",
+      "source": "./plugins/atlabs-video",
+      "description": "Make AI video with Atlabs: standalone clips (image, text or references to video) and animating shots in Atlabs stories with motion that fits the story."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "atlabs-video",
+  "version": "0.1.0",
+  "description": "Make AI video with Atlabs: standalone clips (image, text or references to video) and animating shots in Atlabs stories with motion that fits the story.",
+  "author": {
+    "name": "Atlabs"
+  },
+  "homepage": "https://github.com/atlabsai/mcp-skills",
+  "repository": "https://github.com/atlabsai/mcp-skills",
+  "license": "MIT",
+  "keywords": ["atlabs", "video", "ai-video", "image-to-video", "motion"]
+}
