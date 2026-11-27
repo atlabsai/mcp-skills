@@ -17,20 +17,22 @@ skills/<skill>/
 
 ## Add a skill
 
-1. **Name it** `<area>-<verb>-<object>`, in kebab-case, where the area is the
-   Atlabs MCP area it works in: `minitool-create-video`,
-   `story-animate-scene`, later `minitool-create-image`, `story-create`. The
-   folder name and `name` are the same. Never use "claude" or "anthropic".
+1. **Name it** `atlabs-<area>-<verb>-<object>`, in kebab-case. The
+   `atlabs-` prefix keeps our skills apart from other companies' skills in a
+   user's list; the area is the Atlabs MCP area it works in:
+   `atlabs-minitool-create-video`, `atlabs-story-animate-scene`, later
+   `atlabs-minitool-create-image`, `atlabs-story-create`. The folder name and
+   `name` are the same. Never use "claude" or "anthropic".
 2. **Write `SKILL.md`** with this frontmatter:
    ```yaml
    ---
-   name: story-animate-scene
+   name: atlabs-story-animate-scene
    description: Animates a scene in ... Use when the user says ...
    license: MIT
    compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
    metadata:
      author: Atlabs
-     version: 0.1.0
+     version: 0.2.0
      mcp-server: atlabs
    ---
    ```

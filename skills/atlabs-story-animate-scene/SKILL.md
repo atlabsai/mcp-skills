@@ -1,11 +1,11 @@
 ---
-name: story-animate-scene
+name: atlabs-story-animate-scene
 description: Animates a scene in the user's Atlabs story with scene_edit_motion, after reading the story. Use when the user says animate scene 3, make this shot move, or bring my story to life.
 license: MIT
 compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
 metadata:
   author: Atlabs
-  version: 0.1.0
+  version: 0.2.0
   mcp-server: atlabs
 ---
 
