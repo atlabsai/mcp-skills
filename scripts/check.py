@@ -17,7 +17,6 @@ For each skills/<folder>/:
   - SKILL.md is under 500 lines;
   - no README.md inside the skill folder;
   - every references/*.md over 100 lines starts with a "## Contents" list;
-  - the skill has a row in the repo README.
 Across skills: reference files with the same name must be identical (each
 skill keeps its own copy so it can be uploaded alone).
 
@@ -60,7 +59,7 @@ def unquoted(value: str) -> str:
     return value
 
 
-def skill_problems(folder: Path, readme: str) -> list[str]:
+def skill_problems(folder: Path) -> list[str]:
     skill_md = folder / "SKILL.md"
     if "SKILL.md" not in {path.name for path in folder.iterdir()}:
         return ["no SKILL.md (the name is case-sensitive)"]
@@ -98,8 +97,6 @@ def skill_problems(folder: Path, readme: str) -> list[str]:
         lines = reference.read_text().splitlines()
         if len(lines) > REFERENCE_LINES_NEEDING_CONTENTS and "## Contents" not in lines[:10]:
             problems.append(f"references/{reference.name} is over 100 lines: add a '## Contents' list at the top")
-    if f"skills/{folder.name})" not in readme:
-        problems.append("add a row for this skill to the Skills table in README.md")
     return problems
 
 
@@ -121,12 +118,11 @@ def copy_problems(folders: list[Path]) -> list[str]:
 
 
 def main() -> int:
-    readme = (ROOT / "README.md").read_text()
     folders = sorted(path for path in (ROOT / "skills").iterdir() if path.is_dir())
     problems = [
         f"skills/{folder.name}: {problem}"
         for folder in folders
-        for problem in skill_problems(folder, readme)
+        for problem in skill_problems(folder)
     ] + copy_problems(folders)
     for problem in problems:
         print(problem)

@@ -52,13 +52,12 @@ skills/<skill>/
      `story-*` skill (motion, picture, lip sync, voice) copies it.
    - `prompting.md`: how to write a motion prompt. Every skill that makes
      motion copies it.
-5. **Add one row** to the Skills table in `README.md`.
-6. **Check it:**
+5. **Check it:**
    ```bash
    python3 scripts/check.py     # the rules above
    claude plugin validate .     # the plugin and marketplace (needs Claude Code)
    ```
-7. **Open a pull request.** The `check` workflow runs the same checks.
+6. **Open a pull request.** The `check` workflow runs the same checks.
 
 ## Writing a skill
 
