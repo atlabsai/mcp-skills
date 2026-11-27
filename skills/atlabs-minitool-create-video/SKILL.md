@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
 metadata:
   author: Atlabs
-  version: 0.2.0
+  version: 0.3.0
   mcp-server: atlabs
 ---
 

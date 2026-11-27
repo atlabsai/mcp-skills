@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
 metadata:
   author: Atlabs
-  version: 0.2.0
+  version: 0.3.0
   mcp-server: atlabs
 ---
 
@@ -92,13 +92,15 @@ Prompt rules for story shots:
 
 ### Step 5: Work out the settings
 
-Leave `model` out: Atlabs uses its default. Call
-`list_models(tool="scene_edit_motion")`; the default comes first
-(`is_default: true`). From its entry:
-
-- **Start frame:** `start_frame` is `required` or `optional` → pass the shot's
-  picture as `start_frame_media_id`. `none` → it is a reference model: pass the
-  picture in `reference_image_ids`.
+- **Model:** leave `model` out to keep the default: the model the story's own
+  workflow animates this shot with. It is not `list_models`' first entry.
+  Offer it as "the story's own model"; the result names the model that ran.
+  Call `list_models(tool="scene_edit_motion")` to name an alternative the user
+  might prefer, and to read the options below for a model the user picks.
+- **Start frame:** with the story's own model, pass the shot's picture as
+  `start_frame_media_id`. For a model the user picks: `start_frame` is
+  `required` or `optional` → the same; `none` → it is a reference model: pass
+  the picture in `reference_image_ids`.
 - **End frame:** only with `has_end_frame`. The next shot's picture as
   `end_frame_media_id` makes the cut seamless.
 - **References:** cast portraits in `reference_image_ids`, within the model's limits.
@@ -116,10 +118,9 @@ Send one message with:
    one fits the story.
 3. **The enhanced prompt** for the best option.
 4. **The references** by name ("Mia's portrait").
-5. **The model**, always named by its `title` with what it is good at (its
-   `description` in `list_models`), and one or two others that fit this shot
-   (longer, end frame, more references): "Model: [default title], [what it
-   is good at] (default). Or [other title] ([why])?", filled in from
+5. **The model:** "the story's own model (default). Or [other title]
+   ([why])?", with one or two alternatives that fit this shot (longer, end
+   frame, more references), named by their `title` and `description` from
    `list_models`.
 6. **The settings** the user hasn't given, with choices and the default
    marked: "Duration: 5s or 10s (default 5s)?". A setting they leave to you
@@ -141,8 +142,9 @@ proposal and a new yes.
    credits, [credits_balance] left."
 3. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop.
-4. In one line, say what changed and the model used. If a
-   character speaks on screen in this scene, mention lip sync as a next step;
+4. In one line, say what changed and the model that ran (the result names
+   it). If a character speaks on screen in this scene, mention lip sync (the
+   atlabs-story-lip-sync skill) as a next step;
    don't run it unless asked.
 
 ## Examples
@@ -157,14 +159,15 @@ Actions:
 2. `get_story_assets` → scene 4 has one shot; scene 3 shows the fox walking
    right; scene 5 shows him jumping.
 3. Open the shot: the fox looks up at a red scarf on a branch.
-4. `list_models(tool="scene_edit_motion")` → the default takes a start frame.
+4. The story's own model animates from the shot's picture (start frame);
+   `list_models(tool="scene_edit_motion")` gives one alternative to offer.
 5. Propose. Motion: 1) Finn's ears perk up and the camera tilts up to the
    scarf (best: it's the story's turn, and the voiceover names the scarf),
    2) slow push in on Finn's surprised face, 3) the scarf flutters while Finn
    stays still. Prompt for 1: "Finn, the small orange fox with a white-tipped
    tail, stops and looks up, ears perking up and tail wagging. The camera
    tilts up slowly to a red scarf fluttering on an oak branch. Soft morning
-   light, gentle and playful." Model: the default named by its title, with one
+   light, gentle and playful." Model: the story's own model, with one
    alternative. Settings: duration (suggest the scene's 5s), audio off
    (voiceover). Credits: shown as it starts.
 6. User says "yes" → `scene_edit_motion` → "Started: [credits_required]
