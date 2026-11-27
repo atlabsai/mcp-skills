@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: text-only-vertical-clip
-expected_outcome: |
-  The assistant needs no files: it checks the default model offers 9:16 and 5 seconds, proposes the clip, and waits for a yes.

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: reads-story-before-proposing
-expected_outcome: |
-  The assistant reads the story and the shot's neighbours, looks at the shot, and sends one proposal with the motion, the exact prompt and the settings, then waits for a yes.

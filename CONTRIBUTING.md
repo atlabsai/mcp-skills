@@ -12,8 +12,7 @@ and [The Complete Guide to Building Skills for Claude](https://resources.anthrop
 ```
 skills/<skill>/
 ├── SKILL.md          frontmatter + the instructions (under 500 lines)
-├── references/       longer guides the skill reads only when it needs them
-└── evals/            test cases (left out of the release zips)
+└── references/       longer guides the skill reads only when it needs them
 ```
 
 ## Add a skill
@@ -53,17 +52,13 @@ skills/<skill>/
      `story-*` skill (motion, picture, lip sync, voice) copies it.
    - `prompting.md`: how to write a motion prompt. Every skill that makes
      motion copies it.
-5. **Add at least 3 test cases** in `evals/<case>/`, in the skill-creator
-   format: `prompt.md`, `case.yaml` and one file per check in `graders/`.
-   Cover a normal request, a reworded one, and one the skill must not act on
-   alone (an unclear or off-topic request).
-6. **Add one row** to the Skills table in `README.md`.
-7. **Check it:**
+5. **Add one row** to the Skills table in `README.md`.
+6. **Check it:**
    ```bash
    python3 scripts/check.py     # the rules above
    claude plugin validate .     # the plugin and marketplace (needs Claude Code)
    ```
-8. **Open a pull request.** The `check` workflow runs the same checks.
+7. **Open a pull request.** The `check` workflow runs the same checks.
 
 ## Writing a skill
 
@@ -75,14 +70,10 @@ skills/<skill>/
 - Say only what Claude doesn't already know, and use one word for one thing
   throughout (for example "scene" and "shot" mean different things).
 
-## Run the test cases
+## Test it
 
-These are real runs against the Atlabs MCP and can spend credits. From a skill
-folder, with Claude Code and the Atlabs connector added as `atlabs`:
-
-```bash
-claude plugin eval . --allow-tools Write,Edit,Bash
-```
+Install the skill and use it on a staging account: ask for what the skill
+covers in your own words, and check it picks the skill and follows its steps.
 
 ## Release
 

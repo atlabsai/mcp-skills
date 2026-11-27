@@ -22,16 +22,10 @@ PLUGIN_NAME = "atlabs"
 PLUGIN_PARTS = (".claude-plugin", "skills", "README.md", "LICENSE")
 
 
-# Left out of every zip: test cases are for developing a skill, not for using it.
-SKIPPED_FOLDERS = {"evals"}
-
-
 def add_tree(archive: zipfile.ZipFile, source: Path, inside: str) -> None:
     """Add `source` (a file or a folder) to `archive` under the path `inside`."""
     files = [source] if source.is_file() else sorted(source.rglob("*"))
     for path in files:
-        if SKIPPED_FOLDERS & set(path.relative_to(ROOT).parts):
-            continue
         if path.is_file() and path.name != ".DS_Store":
             relative = path.relative_to(source) if source.is_dir() else Path()
             archive.write(path, str(Path(inside) / relative))

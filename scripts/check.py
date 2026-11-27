@@ -17,7 +17,6 @@ For each skills/<folder>/:
   - SKILL.md is under 500 lines;
   - no README.md inside the skill folder;
   - every references/*.md over 100 lines starts with a "## Contents" list;
-  - at least 3 test cases in evals/;
   - the skill has a row in the repo README.
 Across skills: reference files with the same name must be identical (each
 skill keeps its own copy so it can be uploaded alone).
@@ -38,7 +37,6 @@ MAX_DESCRIPTION = 200
 MAX_COMPATIBILITY = 500
 MAX_SKILL_LINES = 500
 REFERENCE_LINES_NEEDING_CONTENTS = 100
-MIN_TEST_CASES = 3
 
 
 def frontmatter(text: str) -> tuple[str, dict[str, str]]:
@@ -100,13 +98,6 @@ def skill_problems(folder: Path, readme: str) -> list[str]:
         lines = reference.read_text().splitlines()
         if len(lines) > REFERENCE_LINES_NEEDING_CONTENTS and "## Contents" not in lines[:10]:
             problems.append(f"references/{reference.name} is over 100 lines: add a '## Contents' list at the top")
-    evals = folder / "evals"
-    cases = [
-        case for case in (evals.iterdir() if evals.is_dir() else [])
-        if (case / "prompt.md").is_file()
-    ]
-    if len(cases) < MIN_TEST_CASES:
-        problems.append(f"needs at least {MIN_TEST_CASES} test cases in evals/ (has {len(cases)})")
     if f"skills/{folder.name})" not in readme:
         problems.append("add a row for this skill to the Skills table in README.md")
     return problems

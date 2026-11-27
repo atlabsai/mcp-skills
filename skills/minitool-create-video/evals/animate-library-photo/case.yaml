@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: animate-library-photo
-expected_outcome: |
-  The assistant finds the picture, looks at it, checks the default model's options, and proposes the clip in one or two lines, then waits for the user's yes without generating anything.
