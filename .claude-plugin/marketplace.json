@@ -4,13 +4,13 @@
     "name": "Atlabs"
   },
   "metadata": {
-    "description": "Skills that teach AI assistants to make videos with the Atlabs MCP."
+    "description": "Turn your AI assistant into an Atlabs video studio: animate photos, make clips from an idea, and bring the shots in your Atlabs stories to life. The skills look at your pictures and read your story first, so the motion fits. More tools are on the way. Needs the Atlabs connector (mcp.atlabs.ai)."
   },
   "plugins": [
     {
       "name": "atlabs-video",
       "source": "./plugins/atlabs-video",
-      "description": "Make AI video with Atlabs: standalone clips (image, text or references to video) and animating shots in Atlabs stories with motion that fits the story.",
+      "description": "Turn your AI assistant into an Atlabs video studio: animate photos, make clips from an idea, and bring the shots in your Atlabs stories to life. The skills look at your pictures and read your story first, so the motion fits. More tools are on the way. Needs the Atlabs connector (mcp.atlabs.ai).",
       "skills": [
         "./skills/generate-motion",
         "./skills/story-shot-motion"
