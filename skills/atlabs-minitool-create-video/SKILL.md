@@ -1,11 +1,11 @@
 ---
-name: minitool-create-video
+name: atlabs-minitool-create-video
 description: Makes a standalone video clip with the Atlabs generate_video MiniTool. Use when the user says animate this photo, make a clip, or image or text to video, outside an Atlabs story.
 license: MIT
 compatibility: "Needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
 metadata:
   author: Atlabs
-  version: 0.1.0
+  version: 0.2.0
   mcp-server: atlabs
 ---
 
@@ -34,7 +34,7 @@ server's name in front (for example `Atlabs:generate_video`).
 | The user wants | Tool |
 |---|---|
 | A clip on its own ("animate this photo", "a clip of a fox in snow") | `generate_video` (this skill) |
-| A scene in one of their Atlabs stories to move ("make scene 2 move") | `scene_edit_motion` (the story-animate-scene skill) |
+| A scene in one of their Atlabs stories to move ("make scene 2 move") | `scene_edit_motion` (the atlabs-story-animate-scene skill) |
 | A character in their image to copy the moves of another video (a dance) | `motion_control` |
 
 If it's unclear whether they mean a story or a file ("make my video move"),

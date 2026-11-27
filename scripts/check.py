@@ -7,8 +7,8 @@ Sources: the Agent Skills best practices
 
 For each skills/<folder>/:
   - SKILL.md exists, spelled exactly so, and starts with --- frontmatter ---;
-  - name equals the folder name, is kebab-case, at most 64 characters, and
-    doesn't contain "claude" or "anthropic";
+  - name equals the folder name, starts with "atlabs-", is kebab-case, at
+    most 64 characters, and doesn't contain "claude" or "anthropic";
   - description is set and at most 200 characters (the limit of Claude's
     skill upload; the open standard allows 1024);
   - compatibility, if set, is at most 500 characters;
@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 RESERVED = ("claude", "anthropic")
+PREFIX = "atlabs-"
 MAX_NAME = 64
 MAX_DESCRIPTION = 200
 MAX_COMPATIBILITY = 500
@@ -74,6 +75,8 @@ def skill_problems(folder: Path) -> list[str]:
         problems.append(f"name '{name}' must equal the folder name '{folder.name}'")
     if not KEBAB.match(name) or len(name) > MAX_NAME:
         problems.append("name must be kebab-case, at most 64 characters")
+    if not name.startswith(PREFIX):
+        problems.append(f"name must start with '{PREFIX}'")
     if any(word in name for word in RESERVED):
         problems.append("name must not contain 'claude' or 'anthropic'")
     if not description:
