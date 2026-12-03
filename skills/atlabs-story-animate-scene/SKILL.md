@@ -87,19 +87,30 @@ step 4.
 
 ### Step 4: Build the motion and the prompt with the user
 
-1. **Work out the options.** With `references/scene-motion.md`, turn what you
-   read into 2 or 3 motion options for this shot, best first, each fitting the
-   scene's position, its neighbours, the voiceover and the picture. Give each
+1. **Work out the options.** With `references/scene-motion.md` and
+   `references/cinematography.md`, turn what you read into 2 or 3 motion
+   options for this shot, best first, each fitting the scene's position, its
+   neighbours, the voiceover, the picture, the clip's length and the story's
+   pace. Give each
    a camera move, and say how it continues the previous shot and leads into
    the next.
 2. **Find what's missing.** If the user already said what moves, the camera or
    the mood, use it and don't offer options for that part.
-3. **Write the enhanced prompt** for the best option, with
-   `references/prompting.md` ("Enhancing the user's idea"), as a timed prompt
-   ("The timed prompt" in `references/scene-motion.md`): the opening shot size,
-   angle and light, then each beat with its seconds, what the people do, where
-   they are, and what the camera does. When the user picks another option or
-   edits ("2", "slower", "drone shot"), rewrite the prompt with their choice.
+3. **Find the model first** (`list_models`, step 5): a start-frame model
+   animates the shot's picture; a reference model (`start_frame` none)
+   rebuilds the shot from references and words, so its prompt must describe
+   the whole shot. Then read its row in `references/motion-models.md`: its
+   clip lengths, its prompt limit and how to write for it.
+4. **Write the enhanced prompt** for the best option, with
+   `references/prompting.md` ("Enhancing the user's idea"), as a frame-by-frame
+   timed prompt ("The timed prompt" in `references/scene-motion.md`):
+   `[SHOT]`, `[SCENE]`, `[CAST]`, `[FIRST FRAME]`, then a keyframe for every
+   half second with its VIEW, ANGLE and LIGHT, ACTION, FACE and WORLD, and
+   how far the move has got, then `[LAST FRAME]`, `[LIGHT]` and
+   `[MOTION]`. Take the facts from the shot's own `prompt`, the picture and
+   the voiceover's word timings.
+   When the user picks another option or edits ("2", "slower", "drone shot"),
+   rewrite the prompt with their choice.
 
 Prompt rules for story shots:
 
@@ -116,26 +127,37 @@ Prompt rules for story shots:
 
 ### Step 5: Work out the settings
 
+Start every setting from the story (`get_story`: `aspect_ratio` and the
+`inputs` settings in `references/story-context.md`) and the shot's model
+entry, so the user only confirms:
+
 - **Model:** call `list_models(tool="scene_edit_motion", aroll_id=<the shot>)`.
   Offer the model it marks as the default for this shot, by name: the story's
   own. Keep it by leaving `model` out. Don't recommend another; list the
   others only when the user asks to change the model, and read the options
   below from the entry of the model they pick. The result names the model
   that ran.
-- **Start frame:** with the story's own model, pass the shot's picture as
-  `start_frame_media_id`. For a model the user picks: `start_frame` is
-  `required` or `optional` → the same; `none` → it is a reference model: pass
-  the picture in `reference_image_ids`.
+- **Start frame:** from the model's entry, the story's own model included:
+  `start_frame` is `required` or `optional` → pass the shot's picture as
+  `start_frame_media_id`; `none` → it is a reference model: pass the picture
+  in `reference_image_ids`, and write the full `[SCENE]` and `[CAST]` (step 4).
 - **End frame:** only with `has_end_frame`. The next shot's picture as
   `end_frame_media_id` makes the cut seamless.
 - **References:** cast portraits in `reference_image_ids`, within the model's limits.
 - **Duration:** suggest the scene's `duration_seconds`. A length between the
   model's lengths runs, and is charged, as the next one up, and one past them
-  all as the longest: say so. The prompt's beats add up to this length.
+  all as the longest: say so. The prompt's keyframes add up to this length, and
+  the camera move fits it ("How far a move goes" in
+  `references/cinematography.md`).
+- **Resolution:** suggest the model's option closest to the story's
+  Resolution (768p → 720p; on a tie, the higher), not the model's default.
+  Say when it costs more than the default.
+- **Pace:** the story's Scene Pace sets the speed of the motion ("The
+  story's pace" in `references/cinematography.md`).
+- **Aspect ratio:** the story's; the tool uses it.
 - **Audio:** leave `generate_audio` out to keep the story's own setting; pass
   it only when the user asks for sound on or off. A clip plays silent under
   the scene's voiceover.
-- **Resolution:** the model's default unless the user asks.
 
 ### Step 6: Propose and wait for yes
 
@@ -151,9 +173,12 @@ Send one message with:
    used ("ends on scene 5's picture").
 6. **The model:** the default for this shot, by name ("[title], the story's
    own model").
-7. **The settings** the user hasn't given, with choices and the default
-   marked: "Duration: 5s or 10s (default 5s)?", "Sound: the story's setting
-   (default), on or off?". A setting they leave to you takes your suggestion.
+7. **The settings, filled in from the story** (step 5), in one block the
+   user can accept with a yes: "Settings from your story: 3s (the scene's
+   length) · 720p (your story is 768p; the model's default is 480p) · 16:9 ·
+   slow pace · sound: the story's setting. Say yes, or change any." Give each
+   setting's other choices when asked. A setting they leave to you takes your
+   suggestion.
 8. **Credits:** "This uses Atlabs credits; I'll tell you exactly how many, and
    what's left, as soon as it starts."
 
@@ -180,6 +205,22 @@ proposal and a new yes.
    atlabs-story-lip-sync skill) as a next step;
    don't run it unless asked.
 
+### Step 8: Suggest sound effects
+
+With the clip checked, suggest sound for the scene as
+`references/sound-design.md` describes:
+
+1. Read what the scene has: `get_scene_brolls` (sound bands, length, word
+   timings) and `get_scene_audio` (voiceover, music, the clip's own sound).
+2. Pick one to three sounds from the scene itself: the place (ambience), what
+   moves in the clip (action), and the line's mood (accent).
+3. Find each in the user's saved sound effects (`list_my_sound_effects`),
+   then the Atlabs catalog (`list_sound_effects`, free); only when nothing
+   fits, offer a new one (`generate_sound_effect`, costs credits).
+4. Propose them with times, volumes and where each comes from; ask whether
+   to keep the clip's own sound. Add, all free except a new sound, only on
+   the user's yes, with `add_broll` (`AudioBRoll`).
+
 ## Examples
 
 **Example 1: animate one scene**
@@ -196,23 +237,19 @@ Actions:
    branch, soft morning light. Continuity notes written.
 4. `list_models(tool="scene_edit_motion", aroll_id=…)` → the story's own
    model, which animates from the shot's picture (start frame).
-5. Propose. Motion: 1) Finn stops, the camera tilts up to the scarf, Finn
-   crouches (best: it's the story's turn, the voiceover names the scarf, and
-   it leads into the jump), 2) slow push in on Finn's surprised face, 3) the
-   scarf flutters while Finn stays still. Joins the cut: picks up Finn walking
-   right, ends crouched for the jump. Prompt for 1, timed for 5s: "Medium shot
-   at Finn's eye level: Finn, the small orange fox with a white-tipped tail,
-   walking right in soft morning light. 0-2s: Finn slows to a stop and looks
-   up, ears perking up; the camera eases to a stop. 2-4s: the camera tilts up
-   slowly to a red scarf fluttering on an oak branch. 4-5s: Finn's tail wags
-   and he crouches, ready to jump; the camera settles. Morning light stays
-   steady; smooth, continuous, natural motion; gentle and playful." Model: the
-   story's own model, by name. Settings: duration (suggest the scene's 5s),
-   sound (the story's setting). Credits: shown as it starts.
+5. Propose. Motion (3s, so the camera moves only a little): 1) a slight push
+   in as Finn stops, looks up at the scarf and crouches (best: it's the
+   story's turn, the voiceover names the scarf, and it leads into the jump),
+   2) static, Finn's ears perk up and his tail wags, 3) the scarf flutters
+   while Finn stays still. Joins the cut: picks up Finn walking right, ends
+   crouched for the jump. Prompt for 1: the six half-second keyframes in
+   "Example" in `references/scene-motion.md`. Settings from the story: the
+   story's own model by name, 3s, its resolution and pace, sound as the
+   story's. Credits: shown as it starts.
 6. User says "yes" → `scene_edit_motion` → "Started: [credits_required]
    credits, [credits_balance] left." → `get_result`.
 
-Result: scene 4's shot is now a 5 second clip, with the credits reported.
+Result: scene 4's shot is now a 3 second clip, with the credits reported.
 
 **Example 2: the whole story**
 

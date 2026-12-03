@@ -49,22 +49,10 @@ when the story changes it here (a new day, a new place), and say so.
 
 ## Camera: shot size and angle
 
-Pick one shot size and one angle, and name them in the prompt.
-
-| The beat | Shot size | Angle |
-|---|---|---|
-| Opening, a new place | wide or extreme wide | eye level or high |
-| Middle, action | medium or full body | eye level, over the shoulder |
-| Emotion, a reveal | close-up | eye level, slightly low |
-| Power, a hero, a threat | medium or full body | low angle |
-| Small, lost, alone | wide | high angle, overhead |
-| Closing | wide, a lasting image | eye level or high, pulling back |
-
-- Vary it across the cut: after a wide shot, go closer; avoid two shots in a
-  row with the same size and angle.
-- Two people talking: over the shoulder, or a two-shot at eye level.
-- Eye level is the camera at the subject's eyes. For a child or an animal,
-  lower the camera to their height.
+Pick one shot size, one angle and where the camera stands, and name them in
+the prompt. `references/cinematography.md` has the sizes, angles and lens
+feel, which to choose for each story beat ("Choosing by the story beat"),
+and how to cut with the shots around it ("Across the cut").
 
 ## Light
 
@@ -95,11 +83,9 @@ Name the light's source, direction and quality, and match the neighbours.
 
 ## Cinematic composition
 
-- Subject on a third, not dead centre; leave room in front of where they face.
-- Depth: something in the foreground (a doorframe, leaves, a shoulder), the
-  subject in the middle, the setting behind.
-- Lines in the setting (a road, a hallway) lead to the subject.
-- In realistic stories: shallow depth of field on close-ups.
+Place people and the camera as "Blocking" and "Composition" in
+`references/cinematography.md` describe. In realistic stories, add shallow
+depth of field on close-ups.
 
 ## Examples
 

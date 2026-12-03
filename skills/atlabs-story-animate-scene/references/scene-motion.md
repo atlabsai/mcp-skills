@@ -65,8 +65,10 @@ things at once.
 - **One continuous shot:** one main action, one camera move, no cuts.
 - **Ease in and out:** the action starts from rest and settles at the end;
   the camera starts gently, moves at a steady speed and eases to a stop.
-- **Speed fits the length:** 5 seconds holds one gesture and one camera move;
-  10 seconds holds an action that develops, such as a walk that ends in a turn.
+- **Speed fits the length:** 2-3 seconds holds one small action and a static
+  camera or slight push; 5 seconds one gesture and one camera move; 10
+  seconds an action that develops, such as a walk that ends in a turn (the
+  table in `references/cinematography.md`).
 - **Say it positively:** "smooth, steady, continuous motion", not "no jerks".
 
 ## People that move naturally
@@ -86,18 +88,15 @@ things at once.
 
 ## Camera
 
-Name one move, its speed and the shot size, and keep the angle the shot
-starts from.
+Name one move, its direction, its speed and the shot size, and keep the
+angle the shot starts from. Read `references/cinematography.md`:
 
-| The beat | Camera |
-|---|---|
-| A new place | slow push in, drone rise, slow pan |
-| Following action | tracking alongside, at the subject's eye level |
-| Emotion, a reveal | slow push in to a close-up; a tilt to what is revealed |
-| Dialogue, a product | static, or a very slow push in |
-| Closing | slow pull out, tilt up to the sky |
-
-For a child or an animal, the camera is at their height.
+- **"How far a move goes in the clip's length":** the move must fit the
+  seconds. A 3-second clip holds a static camera or a slight push in, never
+  a wide-to-close-up move: squeezed in, it comes out as a jump.
+- **"The story's pace":** a story set to Slow gets very slow moves and small
+  actions.
+- **"Choosing by the story beat"** and **"Across the cut"** for which move.
 
 ## Light
 
@@ -121,44 +120,109 @@ comes alive with small natural movement: wind, water, light changing.
 
 ## The timed prompt
 
-For a story shot, write the prompt as a short opening line and one line per
-beat of the clip, with the seconds. Each beat says what the people do, where
-they are, and what the camera does. A last line keeps the light and the mood.
+For a story shot, write the prompt frame by frame: a keyframe for every
+half second of the clip, saying what the viewer sees at that instant, from
+which angle, in which light. Take the facts from the story, not from memory:
+the shot's own `prompt` (its `[SUBJECT]`, `[LOCATION]`, `[COMPOSITION]`), the
+picture, the continuity notes, the voiceover and its word timings.
 
 ```
-[shot size, angle, who is in it, where they are, what light]
-0-2s: [the action starts from rest] [camera starts]
-2-4s: [the main action] [camera continues, steady]
-4-5s: [the action settles in the next shot's starting position] [camera eases to a stop]
-[light stays ...; smooth, continuous, natural motion; mood]
+[SHOT] shot size, camera height and angle, lens feel; where the camera stands
+[SCENE] the place, time and set: what is in the foreground, middle, background
+[CAST] each person: who they are (cast mention when a reference), where in
+       frame (left third, centre), pose, what they hold, which way they face
+[FIRST FRAME 0.0s] exactly what the opening frame shows: framing, each
+       person's pose and place, the light. It is the shot's picture, and
+       continues the previous shot's last frame
+[0.0-0.5s] VIEW: what the frame shows at 0.5s: shot size, who and what is in
+           frame, where | ANGLE: camera height and angle, and how far the
+           move has got | LIGHT: on the subjects at that instant: direction,
+           colour, shadow | ACTION: body, hands, weight | FACE: eyes,
+           eyeline, expression | WORLD: what else moves (rain, smoke, cloth)
+[0.5-1.0s] VIEW | ANGLE | LIGHT | ACTION | FACE | WORLD, each carrying on
+...        one keyframe per half second, to the clip's length
+[LAST FRAME Ns] exactly what the closing frame shows: framing, each person's
+       pose and place, the light. It is where the next shot starts
+[LIGHT] the light over the whole clip: source, direction, colour; steady, or
+       how and when it changes
+[MOTION] one continuous shot, smooth and steady, natural movement; the mood
 ```
 
-- Beats are parts of one action, not new actions: 2 beats for a short clip,
-  3 for 5 seconds, 3 or 4 for 10 seconds. The last beat ends at the duration
-  you pass.
-- Describe positions and directions, not appearance: the start frame already
-  shows how everyone looks ("from the doorway to the table", "turns to face
-  right"). Name people by what they are, every time.
-- Keep it under about 100 words.
+- **One keyframe per half second:** 6 for 3 seconds, 10 for 5 seconds, 20
+  for 10 seconds. The last keyframe ends at the duration you pass.
+- **Keyframes are steps of one action, not new actions.** Each says how far
+  the action and the camera have got ("the push in is a quarter of the way",
+  "his hand is halfway to the cup"), so the motion spreads evenly over the
+  clip instead of bunching into one jump. Two keyframes in a row differ only
+  a little.
+- **Every keyframe names VIEW, ANGLE and LIGHT,** even when they barely
+  change ("ANGLE: still low, the push a little closer"; "LIGHT: steady red
+  from the left"), plus ACTION, FACE (skip it when no face is on screen) and
+  WORLD.
+- **Fit the model:** how much each keyframe says, and the prompt's total
+  length, follow the model ("Fitting the half-second keyframes to the model"
+  in `references/motion-models.md`: short keyframes under a 2,500-character
+  limit, full ones above). Plain phrases, nothing repeated from `[SCENE]` or
+  `[CAST]`. Its rules for every model apply too: open with the medium, no
+  mouths or speech, no lens terms, people by their look.
+- **Tie it to the words:** when the voiceover lands on a word ("company." at
+  2.2s), put the matching look or gesture in that half second.
+- **Which model it is changes the prompt:**
+  - **Start-frame model** (`start_frame` required or optional): the clip
+    starts from the shot's picture. `[SCENE]` and `[CAST]` are short: only
+    who is where, to anchor the movement. Spend the words on the keyframes.
+  - **Reference model** (`start_frame` none): the clip is built from the
+    references and the words, not from the picture. Write `[SCENE]`,
+    `[CAST]` and `[FIRST FRAME]` in full, close to the shot's own `prompt`:
+    layout, positions, outfits, props, the art style. Without it the clip
+    won't look like the shot.
+- Name people by what they are, every time, with the cast mention when their
+  portrait is a reference.
 
 ## Example
 
 A kids story about a fox looking for his lost scarf. Scene 4 of 6 is the turn:
-"And there, caught on the old oak, was his scarf!" The previous shot shows Finn
-walking right, wide, the camera panning with him; the next shows him jumping
-for the scarf. Soft morning light.
+"And there, caught on the old oak, was his scarf!" It lasts 3 seconds. The
+previous shot shows Finn walking right, wide; the next shows him jumping for
+the scarf. Soft morning light; the story's pace is Normal.
 
-Why: the turn gets a clear reveal; the tilt points at what the voiceover names;
-Finn keeps facing right, continuing the previous shot's movement; and he ends
-crouched, ready for the jump in the next shot.
+Why: the turn gets a clear reveal; in 3 seconds the camera only pushes in a
+little (`references/cinematography.md`); Finn keeps facing right, continuing
+the previous shot; and he ends crouched, ready for the jump in the next shot.
 
-Prompt (5s): "Medium shot at Finn's eye level: Finn, the small orange fox with
-a white-tipped tail, walking right through the forest in soft morning light.
-0-2s: Finn slows to a stop and looks up, ears perking up; the camera, still
-drifting right, eases to a stop. 2-4s: the camera tilts up slowly to a red
-scarf fluttering on an oak branch above him. 4-5s: Finn's tail wags and he
-crouches, ready to jump; the camera settles. Soft morning light through the
-leaves stays steady; smooth, continuous, natural motion; gentle and playful."
+Prompt (3s, a start-frame model):
+
+```
+[SHOT] Medium shot, camera low at Finn's eye level, beside the forest path.
+[SCENE] A sunny forest path; ferns in the foreground, an old oak on the right,
+a red scarf caught on its low branch in the upper right.
+[CAST] @Finn, the small orange fox with a white-tipped tail, lower left third,
+facing right.
+[FIRST FRAME 0.0s] Finn mid-step, lower left, facing right; the scarf small in
+the upper right; soft light from the left.
+[0.0-0.5s] VIEW: Finn lower left, scarf upper right. ANGLE: low, eye level,
+the push just starting. LIGHT: soft morning light from the left on his fur.
+ACTION: his last slow step. FACE: looking ahead. WORLD: ferns sway.
+[0.5-1.0s] VIEW: the same, a touch closer. ANGLE: low, the push a sixth of the
+way. LIGHT: steady. ACTION: he stops, weight onto his front paws. FACE: eyes
+lift toward the branch. WORLD: leaves sway.
+[1.0-1.5s] VIEW: Finn and the scarf, slightly larger. ANGLE: low, a third of
+the way. LIGHT: steady, the scarf glowing red in a sunbeam. ACTION: head
+rises. FACE: ears perk up. WORLD: the scarf flutters.
+[1.5-2.0s] VIEW: Finn's head and the scarf on one diagonal. ANGLE: low, half
+way. LIGHT: steady. ACTION: he holds still, looking up. FACE: eyes wide.
+WORLD: the scarf flutters.
+[2.0-2.5s] VIEW: about 10% closer than the start. ANGLE: low, the push
+slowing. LIGHT: steady. ACTION: his tail starts to wag. FACE: excited.
+WORLD: leaves sway.
+[2.5-3.0s] VIEW: Finn lower left, the scarf upper right. ANGLE: low, the push
+eases to a stop. LIGHT: steady. ACTION: he crouches low, ready to jump.
+FACE: eyes fixed on the scarf.
+[LAST FRAME 3.0s] Finn crouched lower left, facing right; the scarf upper
+right; about 10% closer than the first frame.
+[LIGHT] Soft morning light through the leaves from the left, steady.
+[MOTION] One continuous shot, smooth and natural; gentle and playful.
+```
 
 ## Check the result
 
@@ -191,11 +255,14 @@ credits again: run it only on the user's yes.
 
 ## Before you send it, check
 
-- Does the first beat continue the previous shot, and the last beat lead into
-  the next one?
-- One main action and one camera move, with timed beats that add up to the
-  duration?
+- Does `[FIRST FRAME]` continue the previous shot, and `[LAST FRAME]` lead
+  into the next one?
+- A keyframe for every half second, adding up to the duration?
+- One main action and one camera move, spread evenly: does each keyframe say
+  how far they have got, with no jump between two keyframes?
+- Does every keyframe say VIEW, ANGLE and LIGHT, plus ACTION, FACE and WORLD?
 - Does everything start from rest and settle at the end?
 - Do the people move naturally: weight, eyeline, relaxed hands, one expression?
 - Is the light named and kept, or changed gradually for a reason?
-- Positions and directions, not appearance? Every instruction positive?
+- For a reference model: are `[SCENE]`, `[CAST]` and `[FIRST FRAME]` full
+  enough to rebuild the shot? Every instruction positive?
