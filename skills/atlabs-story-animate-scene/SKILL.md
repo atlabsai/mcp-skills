@@ -99,8 +99,13 @@ step 4.
 3. **Find the model first** (`list_models`, step 5): a start-frame model
    animates the shot's picture; a reference model (`start_frame` none)
    rebuilds the shot from references and words, so its prompt must describe
-   the whole shot. Then read its row in `references/motion-models.md`: its
-   clip lengths, its prompt limit and how to write for it.
+   the whole shot. Then read `references/motion-models.md`: the model's
+   family (MiniMax H3, Seedance 2 or Generic), its clip lengths, its prompt
+   limit and the prompt shape to write in.
+   **A conversation** (two or more characters on screen speaking their
+   lines): offer dialogue mode as an option, `references/dialogue.md`: the
+   model speaks each line in the character's voice and the voiceover is
+   muted. Only on the user's yes.
 4. **Write the enhanced prompt** for the best option, with
    `references/prompting.md` ("Enhancing the user's idea"), as a frame-by-frame
    timed prompt ("The timed prompt" in `references/scene-motion.md`):
@@ -157,7 +162,8 @@ entry, so the user only confirms:
 - **Aspect ratio:** the story's; the tool uses it.
 - **Audio:** leave `generate_audio` out to keep the story's own setting; pass
   it only when the user asks for sound on or off. A clip plays silent under
-  the scene's voiceover.
+  the scene's voiceover. In dialogue mode, `generate_audio: true` and the
+  audio steps in `references/dialogue.md`.
 
 ### Step 6: Propose and wait for yes
 

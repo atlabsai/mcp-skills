@@ -126,6 +126,10 @@ which angle, in which light. Take the facts from the story, not from memory:
 the shot's own `prompt` (its `[SUBJECT]`, `[LOCATION]`, `[COMPOSITION]`), the
 picture, the continuity notes, the voiceover and its word timings.
 
+This is the plan of the clip. The prompt you send is written in the shape of
+the model's family (`references/motion-models.md`: MiniMax H3, Seedance 2 or
+Generic), with these half-second times kept in it in that family's notation.
+
 ```
 [SHOT] shot size, camera height and angle, lens feel; where the camera stands
 [SCENE] the place, time and set: what is in the foreground, middle, background
@@ -159,12 +163,12 @@ picture, the continuity notes, the voiceover and its word timings.
   change ("ANGLE: still low, the push a little closer"; "LIGHT: steady red
   from the left"), plus ACTION, FACE (skip it when no face is on screen) and
   WORLD.
-- **Fit the model:** how much each keyframe says, and the prompt's total
-  length, follow the model ("Fitting the half-second keyframes to the model"
-  in `references/motion-models.md`: short keyframes under a 2,500-character
-  limit, full ones above). Plain phrases, nothing repeated from `[SCENE]` or
-  `[CAST]`. Its rules for every model apply too: open with the medium, no
-  mouths or speech, no lens terms, people by their look.
+- **Fit the model:** how much each half second says, and the prompt's
+  total length, follow the model's limit ("Clip lengths and prompt limits"
+  in `references/motion-models.md`: one short clause each under 1,200
+  characters, the full keyframe under 3,500-4,500). Plain phrases, nothing
+  repeated. Its rules for every family apply too: open with the medium, no
+  mouths or speech (unless in dialogue mode), no lens terms.
 - **Tie it to the words:** when the voiceover lands on a word ("company." at
   2.2s), put the matching look or gesture in that half second.
 - **Which model it is changes the prompt:**
