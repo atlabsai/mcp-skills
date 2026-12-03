@@ -47,14 +47,17 @@ and animate silently. Which?"
 
 ## Which models
 
-| Family (`references/motion-models.md`) | Dialogue mode |
-|---|---|
-| Seedance 2 (2.0, 2.0 Fast, 2.0 mini, 2.5) | yes: it can generate its own voices; lines written in a DIALOGUE block |
-| MiniMax H3 (H3, Max, Pro) | yes: it always makes audio; speakers tagged (S1), (S2) with `<d>` lines |
-| Generic (Kling, Veo, Wan, Happy Horse, Grok, Gemini, ...) | no: no tested way to bind lines to speakers. Use lip sync instead |
+The model's `list_models` entry decides: its `audio` must show it makes
+sound (not none). Then its family (`references/motion-models.md`):
 
-If the default model is Generic, say so, and only on the user's request to
-change the model list the Seedance or H3 models `list_models` offers.
+| Family | Dialogue mode |
+|---|---|
+| Seedance 2 | yes: lines written in a DIALOGUE block |
+| MiniMax H3 | yes: speakers tagged (S1), (S2) with `<d>` lines |
+| Generic | no tested way to bind lines to speakers: use lip sync instead |
+
+If the model that will run can't, say so; list the models from `list_models`
+that can only when the user asks to change the model.
 
 ## Gather the lines
 

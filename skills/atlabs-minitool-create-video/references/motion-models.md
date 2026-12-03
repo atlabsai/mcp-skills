@@ -2,8 +2,9 @@
 
 ## Contents
 
+- The model's facts come from the MCP
 - Which family
-- Clip lengths and prompt limits
+- Prompt length
 - Rules for every family
 - MiniMax H3
 - Seedance 2
@@ -13,43 +14,58 @@
 
 Atlabs writes motion prompts in a different shape for each model family:
 MiniMax H3, Seedance 2, and one generic shape for every other model. This
-guide follows those house specs. Find the model that will run
-(`list_models` for your tool: `scene_edit_motion` with the shot's `aroll_id`
-in a story, `generate_video` for a clip on its own; its default, or the one
-the user picked), pick its family below, and write the prompt in that
-family's shape only: never mix the notation of two families.
+guide follows those house specs. It is guidance for writing only: which
+models exist and what each takes come from the Atlabs MCP, never from here.
 
 The half-second plan (`references/motion-prompting.md`, "The timed prompt") is
 what happens; this guide is how it is written for the model. Every family
 keeps the half-second times in the prompt, in its own notation.
 
+## The model's facts come from the MCP
+
+Read the model that will run from `list_models` for your tool
+(`scene_edit_motion` with the shot's `aroll_id` in a story,
+`generate_video` for a clip on its own): its default, or the one the user
+picked. Its entry is the only source for:
+
+| Field | Use it for |
+|---|---|
+| `title`, `description` | its name, what it is good at, and its family (below) |
+| `durations`, `durations_by_resolution` | the clip lengths it makes; a length between two runs, and is charged, as the next one up |
+| `prompt_max_chars` | the prompt's hard limit |
+| `start_frame` (`required`, `optional`, `none`), `has_end_frame` | whether it animates a picture or builds from references |
+| `references`, `max_references_combined` | how many images, videos and audio it takes |
+| `audio` | whether it makes sound (`always`, optional, or none); dialogue mode needs sound |
+| `resolutions`, `aspect_ratios` | the settings it offers |
+
+Never promise a length, setting or limit the entry doesn't list.
+
 ## Which family
 
-| Model id contains | Family | Shape |
+Tell the family from the entry's `title` and `model`:
+
+| The model is | Family | Shape |
 |---|---|---|
-| `minimax`, `h3_`, `heygen`, `hailuo`, `director_mode_minimax` | MiniMax H3 | six structured sections, numbered pictures and subjects |
-| `seedance` | Seedance 2 | labelled blocks, references by @handle |
-| anything else (`wan`, `kling`, `google_veo`, `happy_horse`, `grok`, `gemini_omni`, `flux`, `ltx`, ...) | Generic | one paragraph of plain prose, no tags |
+| a MiniMax, H3, HeyGen or Hailuo model | MiniMax H3 | six structured sections, numbered pictures and subjects |
+| a Seedance model | Seedance 2 | labelled blocks, references by @handle |
+| any other | Generic | one paragraph of plain prose; references by their chip or mention |
 
-## Clip lengths and prompt limits
+Write the prompt in that family's shape only: never mix the notation of
+two families.
 
-| Model | Clip length | Prompt at most |
-|---|---|---|
-| MiniMax H3 | 4-15s | 4,500 characters (H3 Lite: at most 4 pictures; others 9) |
-| MiniMax H3 Max, H3 Pro | 5-15s | 4,500 characters |
-| Seedance 2.0, 2.0 Fast, 2.0 mini, 2.5 | 4-15s | 3,500 characters (at most 9 pictures) |
-| Generic family | as its `list_models` entry: Kling 3-15s, Happy Horse 3-15s, Gemini Omni Flash 3-10s, Grok 1-15s, Veo 4, 6 or 8s | 1,200 characters |
+## Prompt length
 
-A clip asked shorter than the model's shortest (a 3s scene on MiniMax H3
-Max) still makes and pays for the shortest clip: say so before the call.
-Offer only the default model; others only if the user asks to change it.
+Each family has a house length (below): MiniMax H3 about 4,500 characters,
+Seedance about 3,500, Generic about 1,200. Write to the shorter of the house
+length and the entry's `prompt_max_chars`. Longer adds no control: models
+drop what they can't use.
 
-**Half seconds at every limit:** the prompt keeps a mark for every half
-second; what shrinks is how much each says. Under 1,200 characters each half
-second gets one short clause; under 3,500-4,500 the full keyframe. Count the
-characters before sending; if over, cut restated look, duplicate adjectives,
-then secondary motion. Never cut a time mark, a camera move, the sound line
-or the closing line.
+**Half seconds at every length:** the prompt keeps a mark for every half
+second; what shrinks is how much each says. At the Generic length each half
+second gets one short clause; at the H3 and Seedance lengths the full
+keyframe. Count the characters before sending; if over, cut restated look,
+duplicate adjectives, then secondary motion. Never cut a time mark, a camera
+move, the sound line or the closing line.
 
 ## Rules for every family
 
@@ -120,7 +136,8 @@ N/A. No dialogues. No voiceovers. No music.
   00:01.500,`, then the framing or how far the camera move has got, the
   action, the face, the world, and any action sound at that moment.
 - `detailed_description` about 120-200 words for 4-6s, 180-280 for 7-10s,
-  240-340 for 11-15s. Whole prompt at most 4,500 characters.
+  240-340 for 11-15s. Whole prompt about 4,500 characters at most ("Prompt
+  length").
 
 ## Seedance 2
 
@@ -130,8 +147,8 @@ prompt.
 
 - **@handles appear once,** in REFERENCES only. Everywhere after, use the
   plain name (`@GrandpaWalt` is "Grandpa Walt").
-- Tag only cast members with a portrait you pass; at most 8 besides
-  `@Image1`, characters first, then props, then the place.
+- Tag only cast members with a portrait you pass, within the entry's
+  reference limit; characters first, then props, then the place.
 
 ```
 REFERENCES: @Image1 is the first frame. @Mia is the character Mia, @Kitchen is the location; each matches its reference exactly in every shot.
@@ -150,17 +167,22 @@ No dialogues. No voiceovers. No music.
 - Faces: a non-speaking face may act with its mouth (a gasp, pressed lips,
   a grin) but never mouths words. If `@Image1` catches a mouth open as if
   talking, ease it closed in the first second.
-- About 90-200 words for one shot, 180-420 for several; at most 3,500
-  characters.
+- About 90-200 words for one shot, 180-420 for several; about 3,500
+  characters at most ("Prompt length").
 
 ## Generic (every other model)
 
-Assumes the model sees only the first frame, reads one short paragraph,
-binds no tags, and may cut long prompts.
+Reads one short paragraph of prose and may cut long prompts.
 
-- No tags, labels, handles or picture numbers. Every character by a short
-  visible descriptor, the same every time ("the girl in the green
-  overalls").
+- **Tags for references, simply:** each file passed as a reference is named
+  once, at its first mention, by its chip (`@Image1`, `@Image2`, `@Video1`,
+  `@Audio1`, in the order passed) or by its cast mention (`@KodaFox`), with a
+  short visible descriptor: "@KodaFox, the small orange fox". After that, the
+  descriptor alone, the same every time. Every reference is mentioned.
+- **No tag for the start frame:** never mention it; describe the movement.
+  With only a start frame, there are no tags at all.
+- No other labels: no `<Picture N>`, `<Subject N>`, `[Shot N]` or block
+  names.
 - One paragraph of plain prose, no line breaks:
   1. The medium and motion quality, ending "keeping the exact look, palette
      and light of the first frame."
@@ -172,10 +194,12 @@ binds no tags, and may cut long prompts.
   4. Close with exactly: "No dialogue, no voiceover, no music, no on-screen
      text."
 - Keep mouths out entirely.
-- Aim for 500-900 characters, never over 1,200.
+- Aim for 500-900 characters, about 1,200 at most ("Prompt length").
 - A reference model in this family (e.g. `wan_3_ref_to_video`) builds the
-  shot from references and words: spend the first sentence on the layout
-  and who is where, and pass the shot's picture in `reference_image_ids`.
+  shot from references and words: pass the shot's picture in
+  `reference_image_ids` and spend the first sentence on the layout and who
+  is where, tagging each reference there ("@Image1 sets the room and the
+  framing; @KodaFox, the small orange fox, sits at frame left...").
 
 ## Style: the medium and how it moves
 

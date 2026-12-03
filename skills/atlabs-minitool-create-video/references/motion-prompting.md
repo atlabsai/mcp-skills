@@ -116,9 +116,9 @@ Generic), with these half-second times kept in it in that family's notation.
   from the left"), plus ACTION, FACE (skip it when no face is on screen) and
   WORLD.
 - **Fit the model:** how much each half second says, and the prompt's
-  total length, follow the model's limit ("Clip lengths and prompt limits"
-  in `references/motion-models.md`: one short clause each under 1,200
-  characters, the full keyframe under 3,500-4,500). Plain phrases, nothing
+  total length, follow the model's length ("Prompt length" in
+  `references/motion-models.md`: one short clause each at the Generic
+  length, the full keyframe at the H3 and Seedance lengths). Plain phrases, nothing
   repeated. Its rules for every family apply too: open with the medium, no
   mouths or speech (unless in dialogue mode), no lens terms.
 - **Tie it to the sound:** when a word, a beat or a sound lands at a time
@@ -174,7 +174,7 @@ right; about 10% closer than the first frame.
 [MOTION] One continuous shot, smooth and natural; gentle and playful.
 ```
 
-Written for a Generic-family model (one paragraph, under 1,200 characters):
+Written for a Generic-family model (one paragraph, about 1,200 characters at most):
 
 "Stylized 3D animation with clear anticipation and soft follow-through,
 keeping the exact look, palette and light of the first frame. From 0 to 0.5

@@ -99,9 +99,10 @@ step 4.
 3. **Find the model first** (`list_models`, step 5): a start-frame model
    animates the shot's picture; a reference model (`start_frame` none)
    rebuilds the shot from references and words, so its prompt must describe
-   the whole shot. Then read `references/motion-models.md`: the model's
-   family (MiniMax H3, Seedance 2 or Generic), its clip lengths, its prompt
-   limit and the prompt shape to write in.
+   the whole shot. The model's facts (lengths, `prompt_max_chars`, start
+   frame, references, audio) come from its `list_models` entry; then read
+   `references/motion-models.md` for its family (MiniMax H3, Seedance 2 or
+   Generic) and the prompt shape to write in.
    **A conversation** (two or more characters on screen speaking their
    lines): offer dialogue mode as an option, `references/dialogue.md`: the
    model speaks each line in the character's voice and the voiceover is

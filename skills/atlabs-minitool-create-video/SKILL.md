@@ -98,8 +98,10 @@ Call `list_models(tool="generate_video")` once. Note the default model's
 promise the durations, aspect ratios, resolutions and audio the model lists. A duration between two
 of its lengths runs, and is charged, as the next one up: say so before the call.
 
-Then find the model's family in `references/motion-models.md` (MiniMax H3,
-Seedance 2 or Generic): it decides the prompt's shape and its length limit.
+From the same entry, note `prompt_max_chars` (the prompt's hard limit) and
+`audio`. Then find the model's family in `references/motion-models.md`
+(MiniMax H3, Seedance 2 or Generic): it decides the prompt's shape and
+its house length.
 Note whether it takes a start frame (`start_frame`) or only references.
 Leave `generate_audio` out unless the user asks for sound, or for dialogue
 mode (step 5).
@@ -131,7 +133,7 @@ Read `references/prompting.md` ("Enhancing the user's idea"),
    described in full.
 4. **Write the enhanced prompt** from the plan, in the shape of the model's
    family (`references/motion-models.md`), keeping the half-second marks,
-   under its length limit. Count the characters.
+   within its house length and `prompt_max_chars`. Count the characters.
 5. **People talking:** if two or more people in it should speak lines,
    offer dialogue mode as an option (`references/dialogue.md`): the model
    speaks each line in that person's voice. Only on the user's yes.
