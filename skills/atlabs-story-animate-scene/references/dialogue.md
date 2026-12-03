@@ -12,30 +12,35 @@
 - Settings and audio
 - Check the result
 
-Normally a clip plays silent under the scene's voiceover. When the scene is
-a conversation, two or more characters on screen speaking to each other,
-the clip can carry the voices itself: the scene's voiceover is muted, and
-the model speaks each character's lines, in their own voice, at their own
-time, with mouths that match. Offer it; never switch to it on your own.
+Normally a clip is silent of voices: in a story it plays under the scene's
+voiceover. When two or more characters on screen speak to each other, the
+clip can carry the voices itself: the model speaks each character's lines,
+in their own voice, at their own time, with mouths that match. In a story
+the scene's voiceover is then muted. Offer it; never switch to it on your
+own. Shared by the story motion skill and the video MiniTool skill: each
+keeps an identical copy.
 
 Atlabs' own pipelines don't use this yet: they add voices later with lip
 sync, one speaker per clip. Say it is new when you offer it, and run one
-shot first.
+clip first.
 
 ## When to offer it
 
 All of these are true:
 
-- The scene's lines are spoken by characters, not a narrator: `get_screenplay`
-  → the scene's `elements` with `element_type` DIALOGUE, each with its
-  speaker (`character_story_element`), `dialogue` and `emotions`; or the
-  voiceover text reads as a conversation.
-- Two or more of the speakers are visible in the shot (for one speaker, the
-  atlabs-story-lip-sync skill keeps the scene's own recorded voice and is
-  usually better).
-- The shot's model is in the Seedance 2 or MiniMax H3 family (below).
+- The lines are spoken by characters, not a narrator:
+  - **In a story:** `get_screenplay` → the scene's `elements` with
+    `element_type` DIALOGUE, each with its speaker
+    (`character_story_element`), `dialogue` and `emotions`; or the
+    voiceover text reads as a conversation.
+  - **A clip on its own:** the user gives the lines, or asks for the people
+    in it to talk. Ask for the exact words and who says each, if not given.
+- Two or more of the speakers are visible (for one speaker, lip sync with a
+  recorded voice is usually better: the atlabs-story-lip-sync skill in a
+  story, the atlabs-minitool-lip-sync skill for a file).
+- The model is in the Seedance 2 or MiniMax H3 family (below).
 
-Propose it as an option next to the usual silent clip: "Scene 3 is a
+Propose it as an option next to the silent clip. In a story: "Scene 3 is a
 conversation between Jane and Dexter. I can make the clip speak their lines
 in their own voices, and mute the scene's voiceover, or keep the voiceover
 and animate silently. Which?"
@@ -54,15 +59,15 @@ change the model list the Seedance or H3 models `list_models` offers.
 ## Gather the lines
 
 For each line, in order: who says it, the exact words (never reworded, in
-the story's language), and how (the `emotions`, or the emotion tag in the
-voiceover's `prompt`, `[nervous]`). Note who is listening and where each
+their language), and how (in a story, the `emotions` or the emotion tag in
+the voiceover's `prompt`, `[nervous]`; otherwise as the user says, or ask). Note who is listening and where each
 person stands in the picture (left, right, near, far).
 
 ## Time the lines
 
-Use the scene's own timing when it has one: `get_scene_brolls` →
-`captions` gives each word's start and end in seconds. Otherwise allow
-about 2.5 words a second, plus half a second between speakers.
+In a story, use the scene's own timing: `get_scene_brolls` → `captions`
+gives each word's start and end in seconds. Otherwise allow about 2.5 words
+a second, plus half a second between speakers.
 
 - **Lead-in:** about 0.5s before the first word: the speaker's eyes find
   the listener, a small breath shown in the chest.
@@ -70,19 +75,19 @@ about 2.5 words a second, plus half a second between speakers.
   speaker at a time; no overlap.
 - **Settle:** at least 0.5s after the last word.
 - The clip must hold every line: the words, the gaps, lead-in and settle.
-  If it can't within the model's longest clip, split the scene or cut lines,
-  and ask the user which.
+  If it can't within the model's longest clip, split it (another scene or
+  clip) or cut lines, and ask the user which.
 
 ## Voices
 
 The model makes the voices from words, so describe each speaker's voice
-once, the same way in every scene they speak: age, pitch, pace, texture,
+once, the same way in every clip they speak in: age, pitch, pace, texture,
 accent if any ("a low, slow, dry older man's voice", "a bright, quick young
-woman's voice with a light Irish accent"). Take it from the cast (who they
-are, their age, their part in the story) and, if the story already has a
-voice for them, describe that voice. Keep a voice note per character and
-reuse it for every clip of the story, or the same person sounds different
-from shot to shot.
+woman's voice with a light Irish accent"). Take it from who they are (in a
+story, the cast: their age, their part; if the story already has a voice for
+them, describe that voice), or ask the user. Keep a voice note per character
+and reuse it for every clip, or the same person sounds different from clip
+to clip.
 
 ## Write it: Seedance 2
 
@@ -125,7 +130,12 @@ Use the H3 shape in `references/motion-models.md` with these changes:
 
 ## Settings and audio
 
-On the user's yes to dialogue mode, all in one confirmation:
+On the user's yes to dialogue mode, all in one confirmation.
+
+**A clip on its own:** pass `generate_audio: true` to `generate_video` (the
+user asked for sound); the model must list audio. Nothing else to mute.
+
+**In a story:**
 
 1. **Clip sound on:** pass `generate_audio: true` to `scene_edit_motion` (the
    user asked for sound).
@@ -144,17 +154,16 @@ checked, so a failed run never leaves the scene silent.
 
 ## Check the result
 
-Before calling it finished, watch it ("Watch a clip" in
-`references/story-context.md`) and listen if you can (pull the audio with
+Before calling it finished, watch it ("Check the result" in
+`references/motion-prompting.md`) and listen if you can (pull the audio with
 `ffmpeg -i clip.mp4 -vn audio.wav` and transcribe it, if your app can):
 
 - Every line spoken, word for word, by the right character, at about its time.
 - The listener's mouth still while the other speaks; no lip flap after the
   last word.
-- The voices match the voice notes, and match the same characters in other
-  clips.
+- The voices match the voice notes, and the same characters in other clips.
 - No extra voices, murmur or music.
 
 A wrong speaker, missing words or an extra voice: name it and offer a redo
-(it charges again; only on the user's yes), or fall back to the silent clip
-with the voiceover back on.
+(it charges again; only on the user's yes), or fall back to a silent clip
+(in a story, with the voiceover back on).

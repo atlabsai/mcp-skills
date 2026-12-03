@@ -13,12 +13,13 @@
 
 Atlabs writes motion prompts in a different shape for each model family:
 MiniMax H3, Seedance 2, and one generic shape for every other model. This
-guide follows those house specs. Find the model the shot will use
-(`list_models(tool="scene_edit_motion", aroll_id=...)`: its default, or the
-one the user picked), pick its family below, and write the prompt in that
+guide follows those house specs. Find the model that will run
+(`list_models` for your tool: `scene_edit_motion` with the shot's `aroll_id`
+in a story, `generate_video` for a clip on its own; its default, or the one
+the user picked), pick its family below, and write the prompt in that
 family's shape only: never mix the notation of two families.
 
-The half-second plan (`references/scene-motion.md`, "The timed prompt") is
+The half-second plan (`references/motion-prompting.md`, "The timed prompt") is
 what happens; this guide is how it is written for the model. Every family
 keeps the half-second times in the prompt, in its own notation.
 
@@ -39,7 +40,7 @@ keeps the half-second times in the prompt, in its own notation.
 | Seedance 2.0, 2.0 Fast, 2.0 mini, 2.5 | 4-15s | 3,500 characters (at most 9 pictures) |
 | Generic family | as its `list_models` entry: Kling 3-15s, Happy Horse 3-15s, Gemini Omni Flash 3-10s, Grok 1-15s, Veo 4, 6 or 8s | 1,200 characters |
 
-A scene shorter than the model's shortest clip (a 3s scene on MiniMax H3
+A clip asked shorter than the model's shortest (a 3s scene on MiniMax H3
 Max) still makes and pays for the shortest clip: say so before the call.
 Offer only the default model; others only if the user asks to change it.
 

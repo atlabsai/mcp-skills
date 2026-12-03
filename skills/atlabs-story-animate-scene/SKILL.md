@@ -87,8 +87,8 @@ step 4.
 
 ### Step 4: Build the motion and the prompt with the user
 
-1. **Work out the options.** With `references/scene-motion.md` and
-   `references/cinematography.md`, turn what you read into 2 or 3 motion
+1. **Work out the options.** With `references/scene-motion.md`,
+   `references/motion-prompting.md` and `references/cinematography.md`, turn what you read into 2 or 3 motion
    options for this shot, best first, each fitting the scene's position, its
    neighbours, the voiceover, the picture, the clip's length and the story's
    pace. Give each
@@ -108,7 +108,7 @@ step 4.
    muted. Only on the user's yes.
 4. **Write the enhanced prompt** for the best option, with
    `references/prompting.md` ("Enhancing the user's idea"), as a frame-by-frame
-   timed prompt ("The timed prompt" in `references/scene-motion.md`):
+   timed prompt ("The timed prompt" in `references/motion-prompting.md`):
    `[SHOT]`, `[SCENE]`, `[CAST]`, `[FIRST FRAME]`, then a keyframe for every
    half second with its VIEW, ANGLE and LIGHT, ACTION, FACE and WORLD, and
    how far the move has got, then `[LAST FRAME]`, `[LIGHT]` and
@@ -157,8 +157,8 @@ entry, so the user only confirms:
 - **Resolution:** suggest the model's option closest to the story's
   Resolution (768p → 720p; on a tie, the higher), not the model's default.
   Say when it costs more than the default.
-- **Pace:** the story's Scene Pace sets the speed of the motion ("The
-  story's pace" in `references/cinematography.md`).
+- **Pace:** the story's Scene Pace sets the speed of the motion ("Pace" in
+  `references/cinematography.md`).
 - **Aspect ratio:** the story's; the tool uses it.
 - **Audio:** leave `generate_audio` out to keep the story's own setting; pass
   it only when the user asks for sound on or off. A clip plays silent under
@@ -203,8 +203,8 @@ proposal and a new yes.
 3. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop.
 4. **Check the clip** before calling it finished: watch it and check it as
-   "Check the result" in `references/scene-motion.md` describes (smooth, the
-   people, the action, across the cut, light). If you find a problem, name it
+   "Check the result in a story" in `references/scene-motion.md` describes
+   (smooth, the people, the action, across the cut, light). If you find a problem, name it
    and offer a fix; a redo charges again, so run it only on the user's yes.
 5. In one line, say what changed, the model that ran (the result names it),
    and what the check found. If a character speaks on screen in this scene, mention lip sync (the
@@ -249,7 +249,7 @@ Actions:
    2) static, Finn's ears perk up and his tail wags, 3) the scarf flutters
    while Finn stays still. Joins the cut: picks up Finn walking right, ends
    crouched for the jump. Prompt for 1: the six half-second keyframes in
-   "Example" in `references/scene-motion.md`. Settings from the story: the
+   "Example" in `references/motion-prompting.md`. Settings from the story: the
    story's own model by name, 3s, its resolution and pace, sound as the
    story's. Credits: shown as it starts.
 6. User says "yes" → `scene_edit_motion` → "Started: [credits_required]

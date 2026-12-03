@@ -51,7 +51,7 @@ when the story changes it here (a new day, a new place), and say so.
 
 Pick one shot size, one angle and where the camera stands, and name them in
 the prompt. `references/cinematography.md` has the sizes, angles and lens
-feel, which to choose for each story beat ("Choosing by the story beat"),
+feel, which to choose for each story beat ("Choosing by the beat"),
 and how to cut with the shots around it ("Across the cut").
 
 ## Light

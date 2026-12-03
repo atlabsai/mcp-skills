@@ -1,9 +1,9 @@
-# Cinematography for a story shot
+# Cinematography for a shot
 
 How the camera sees a shot: its size, angle, lens, how far it moves in the
 time it has, where the people stand, and how it cuts with the shots around
-it. Shared by the story picture and motion skills: each keeps an identical
-copy.
+it. Shared by the story picture and motion skills and the video MiniTool
+skill: each keeps an identical copy.
 
 ## Contents
 
@@ -12,8 +12,8 @@ copy.
 - Lens feel
 - Camera moves
 - How far a move goes in the clip's length
-- The story's pace
-- Choosing by the story beat
+- Pace
+- Choosing by the beat
 - Across the cut
 - Blocking: where people stand and move
 - Composition
@@ -86,18 +86,19 @@ seconds:
 In a picture, the same thinking holds: choose the size the shot holds at,
 not a move.
 
-## The story's pace
+## Pace
 
-The story's Scene Pace (`get_story` → `inputs`, e.g. "Slow") sets the speed
-of every move:
+The pace sets the speed of every move: in a story, its Scene Pace
+(`get_story` → `inputs`, e.g. "Slow"); for a clip on its own, the mood the
+user asks for (calm, energetic):
 
 - **Slow:** very slow or slow moves, small actions, long holds; prefer static
   or a slight push in short clips.
 - **Fast or energetic:** steady or brisk moves, quicker actions, still one
   move per clip.
-- **Not set:** follow the voiceover's mood.
+- **Not set:** follow the mood of the voiceover or of the user's idea.
 
-## Choosing by the story beat
+## Choosing by the beat
 
 | The beat | Size | Angle | Move (motion) |
 |---|---|---|---|
