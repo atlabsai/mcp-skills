@@ -49,20 +49,35 @@ Follow "Gather the story" in `references/story-context.md`: find the story
 (`list_stories`), check its `status` (`get_story`), and find the shot's
 `aroll_id` (`get_story_assets`). If the scene has several shots and the user
 didn't say which, ask. For an empty shot, `create_scene` or `create_shot` may
-have made it earlier in this chat.
+have made it earlier in this chat. Note where it sits: scene N of M, and shot
+K of the scene's shots (`shot_number`).
 
 ### Step 2: Read the story around the shot
 
 Gather what `references/story-context.md` lists: the story's idea and style,
 scene N of M, the scenes before and after, the voiceover, and the cast in the
-shot. A picture should match its neighbours: the same outfits, light, time of
-day and art style.
+shot. Then find the shot's two neighbours in the cut:
 
-### Step 3: Look at the pictures
+- **Previous shot:** the shot before it in the same scene, else the last shot
+  of the previous scene.
+- **Next shot:** the shot after it in the same scene, else the first shot of
+  the next scene.
 
-Look at the shot, its neighbours and the cast portraits: open each `url`, else
-`view_media` (up to 4 `media_id`s), else ask the user. Don't describe a picture
-you haven't seen.
+A picture should match its neighbours: the same outfits, props, light, time of
+day, facing direction and art style.
+
+### Step 3: Look at the pictures and note the continuity
+
+Look at the shot, its previous and next shots, and the cast portraits: open
+each `url`, else `view_media` (up to 4 `media_id`s a call; call it again for
+more, it is free), else ask the user. Don't describe a picture you haven't
+seen. Read each neighbour's `prompt` for its action and composition, and
+watch a neighbour that is a clip ("Watch a clip" in
+`references/story-context.md`): this picture follows its last frame.
+
+Then write the continuity notes in `references/shot-prompting.md`: each
+person's look, the props, time and light, facing direction, and the camera
+distance of the neighbours. They go into the prompt in step 6.
 
 ### Step 4: Change it, or draw a new one?
 
@@ -87,33 +102,39 @@ If it's unclear ("fix scene 2's image"), ask which one in the proposal.
 
 ### Step 6: Build the prompt with the user
 
-Read `references/image-prompting.md`. Then:
+Read `references/image-prompting.md` and `references/shot-prompting.md`. Then:
 
 1. **Offer options** for what the user didn't say, 2 or 3 each, best first,
-   taken from the story and the picture:
+   taken from the story, the picture and the shot's place in the cut:
    - a change: what exactly changes, and how much;
-   - a new picture: framing, setting details and light, matching the shots
-     around it.
-2. **Write the enhanced prompt** from the best options:
-   - `scene_edit_image`: the change only, and what stays ("Make it night with
-     a full moon; keep Mia, the house and the framing"). Name the source by
+   - a new picture: what the people do, the camera (shot size and angle) and
+     the light (source, direction, colour), matching the shots around it.
+2. **Write the enhanced prompt** from the best options. Every prompt names the
+   camera and the light, carries the continuity notes, and shows people doing
+   something with a natural pose, eyeline and expression
+   (`references/shot-prompting.md`):
+   - `scene_edit_image`: the change only, and what stays, the camera and light
+     included ("Make it night with a full moon, soft blue light from the left;
+     keep Mia, the house, the low angle and the framing"). Name the source by
      its chip: `@CurrentFrame` when it is the shot's own picture (then
      references are `@Image1`, `@Image2`…), else `@Image1` (references from
      `@Image2`). Tag a cast member whose portrait is a reference by their
      mention (`@Mia`); name anyone else in words.
-   - `scene_edit_new_image`: the whole picture (subject, setting, framing,
-     light), with the cast tagged by mention. Leave the art style out: the
+   - `scene_edit_new_image`: the whole picture (who and what they do,
+     setting, camera, light, continuity, mood), with the cast tagged by
+     mention. It takes no other file, so the neighbours' look reaches the
+     model only through these words. Leave the art style out: the
      story's style is added. To draw it in another style, only if the user
      asks, pass an `image_style_id` from `list_image_styles`.
 3. **When the user picks or edits,** rewrite the prompt with their choice.
 
 ### Step 7: Work out the settings
 
-- **Model:** leave `model` out to keep the story's own image model, the
-  default here (it is not `list_models`' first entry). Offer it as "the
-  story's own model"; call `list_models(tool="scene_edit_image")` (or
-  `scene_edit_new_image`) only to name an alternative the user might prefer.
-  The result names the model that ran.
+- **Model:** call `list_models(tool="scene_edit_image", aroll_id=<the shot>)`
+  (or `scene_edit_new_image`). Offer the model it marks as the default for
+  this shot, by name: the story's own. Keep it by leaving `model` out. Don't
+  recommend another; list the others only when the user asks to change the
+  model. The result names the model that ran.
 - **Resolution and quality:** from the model's entry, with the default marked.
 
 ### Step 8: Propose and wait for yes
@@ -122,15 +143,23 @@ Send one message with:
 
 1. **What changes:** "Scene 2, shot 1: the picture becomes a night version."
 2. **The options** (step 6), best first, with one line on why the best fits.
-3. **The enhanced prompt.**
-4. **The references** by name ("Mia's portrait").
-5. **The model:** "the story's own model (default). Or [other title] ([why])?"
-6. **The settings** the user hasn't given, with the default marked:
+3. **What it matches:** the continuity notes in one line ("keeps Mia's yellow
+   raincoat, dusk light from the right, facing right like shot 1").
+4. **The enhanced prompt.**
+5. **The references** by name ("Mia's portrait").
+6. **The model:** the default for this shot, by name ("[title], the story's
+   own model").
+7. **The settings** the user hasn't given, with the default marked:
    "Resolution: [choices] (default [default])?", filled in from the model's entry.
-7. **Credits:** "This uses Atlabs credits; I'll tell you exactly how many, and
+8. **Credits:** "This uses Atlabs credits; I'll tell you exactly how many, and
    what's left, as soon as it starts."
 
 A plain yes runs it as proposed; a pick or an edit updates the prompt first.
+
+**Several shots in one request** ("redraw scenes 2 to 6 at night"): propose
+them together, then run the first shot alone, check it (step 9), and show
+the user. Only on their yes run the rest, carrying any change they asked for
+into every prompt.
 
 ### Step 9: Run and deliver
 
@@ -140,7 +169,12 @@ A plain yes runs it as proposed; a pick or an edit updates the prompt first.
 2. Tell the user right away: its `summary_for_user`, and "[credits_required]
    credits, [credits_balance] left."
 3. Call `get_result` with that `request_id` until it is done.
-4. In one line, say what changed and the model that ran. If the shot was a
+4. **Check the picture** before calling it finished, as "Check the result" in
+   `references/shot-prompting.md` describes (the change, the people,
+   continuity, camera, style). If you find a problem, name it and offer a fix;
+   a fix charges again, so run it only on the user's yes.
+5. In one line, say what changed, the model that ran, and what the check
+   found. If the shot was a
    clip, its old motion stays until it is animated again: offer to animate the
    new picture (the atlabs-story-animate-scene skill).
 
@@ -151,14 +185,17 @@ A plain yes runs it as proposed; a pick or an edit updates the prompt first.
 User says: "Make scene 2 of my fox story at night"
 
 Actions:
-1. Find the story and scene 2's shot; `get_story` → scenes 1 and 3 are day.
-2. Look at the shot: Finn by the oak tree in daylight.
+1. Find the story and scene 2's shot (shot 1 of 1); `get_story` → scenes 1
+   and 3 are day.
+2. Look at the shot and its neighbours: Finn by the oak tree in daylight, low
+   angle, facing right; scene 1's last shot is wide, scene 3's first is close.
 3. It's a change → `scene_edit_image`, source = the shot's picture, Finn's
    portrait as a reference.
-4. Propose. Night: 1) full moon, soft blue light (best: it stays gentle for a
-   kids story), 2) starry sky, 3) lantern-lit. Prompt: "Make @CurrentFrame
-   night under a full moon with soft blue light; keep @Finn, the oak tree and
-   the framing the same." Model: the story's own model. Resolution asked.
+4. Propose. Night: 1) full moon, soft blue light from the left (best: it
+   stays gentle for a kids story), 2) starry sky, 3) lantern-lit. Prompt:
+   "Make @CurrentFrame night under a full moon, soft blue moonlight from the
+   left; keep @Finn facing right, the oak tree, the low angle and the framing
+   the same." Model: the story's own model, by name. Resolution asked.
    Credits: shown as it starts. Note: scenes 1 and 3 stay in daylight.
 5. User says yes → `scene_edit_image` → "[credits_required] credits,
    [credits_balance] left." → `get_result`.
@@ -169,9 +206,11 @@ Result: scene 2's picture is now at night.
 
 User says: "Draw a picture for the empty shot in scene 5"
 
-Actions: read scene 5's voiceover and its neighbours; `scene_edit_new_image`;
-offer framing and light options that match scene 4 and 6; prompt describes the
-whole picture with the cast tagged (@Finn); propose; run; report credits.
+Actions: read scene 5's voiceover; look at scene 4's last shot and scene 6's
+first; write the continuity notes; `scene_edit_new_image`; offer camera (shot
+size, angle) and light options that match them; the prompt describes the
+whole picture: what Finn does, the setting, the camera, the light and the
+continuity, with the cast tagged (@Finn); propose; run; report credits.
 
 ## Troubleshooting
 

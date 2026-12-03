@@ -33,7 +33,9 @@ products and locations. The story edit tools (`scene_edit_*`) change one shot.
 | The scenes before and after | `get_story` → their `text` and `duration_seconds` |
 | What is said over the shot | `get_story` → the scene's `text` (its voiceover) |
 | How long the scene lasts | `get_story` → the scene's `duration_seconds` |
-| The shots | `get_story_assets` → each visual's `aroll_id`, `shot_number`, `media_id`, `url`, and `animated_from_media_id` when the shot is a clip made from a picture |
+| The shots | `get_story_assets` → each visual's `aroll_id`, `shot_number`, `media_type` (image or video), `media_id`, `url`, and `animated_from_media_id` when the shot is a clip made from a picture |
+| How each shot was made | `get_story_assets` → each visual's `prompt`: its subject, action, location, composition (shot size, angle) and style, often in labelled parts (`[ACTION]`, `[COMPOSITION]`). It can be empty, for an uploaded file |
+| How the voiceover is spoken | `get_story_assets` → the voiceover's `prompt`: its words with emotion tags (`[nervous]`, `[playful]`) |
 | Who and what is in the shot | `get_story` → `cast[]`: `name`, `kind`, `mention` (@Name), `portrait_media_id`; match them to the names in the scene's text |
 | Location, time of day, action, who speaks, emotion | `get_screenplay`, only if the story has a screenplay |
 
@@ -42,14 +44,39 @@ clear which cast members are in the shot, ask.
 
 ## Look at the pictures
 
-Look at only what the change needs: the shot, the last shot of the previous
-scene, the first shot of the next scene, and the portraits of the cast in it.
+Look at only what the change needs: the shot, its previous and next shots, and
+the portraits of the cast in it. The previous shot is the one before it in the
+same scene, else the last shot of the previous scene; the next shot is the one
+after it in the same scene, else the first shot of the next scene.
 
 1. Open each `url` by downloading or fetching it.
-2. If your app can't, call `view_media` with up to 4 `media_id`s. It is free
-   and hands you each image, or a video's first frame.
+2. If your app can't, call `view_media` with up to 4 `media_id`s a call (call
+   again for more). It is free and hands you each image, or a video's first
+   frame.
 3. If neither works, say so, work from the text and the cast, and ask the user
    what the shot shows. Never describe a picture you haven't seen.
+
+Then read each neighbour's `prompt` for what it was made to show: its action,
+its composition, its camera. Where the prompt and the picture differ, the
+picture is what the viewer sees.
+
+### Watch a clip
+
+A first frame shows where a clip starts, not how it moves or where it ends,
+and the next shot starts from where it ends. If you can run code with network
+access, download the clip and pull frames from it with ffmpeg:
+
+```
+ffprobe -v error -show_entries format=duration -of csv=p=0 clip.mp4   # length, e.g. 5.0
+ffmpeg -v error -i clip.mp4 -vf "fps=6/5.0,scale=480:-1,tile=3x2" -frames:v 1 sheet.jpg
+ffmpeg -v error -sseof -0.1 -i clip.mp4 -frames:v 1 last.jpg
+```
+
+Put the clip's length in place of 5.0. Look at `sheet.jpg` (6 frames, left to
+right, top to bottom) and `last.jpg`, and note: what moves and which way, the
+camera move and its speed, and where everyone is in the last frame. If you
+can't run code, use the first frame and the clip's `prompt`, and ask the user
+how it moves when it matters.
 
 ## Where the scene sits
 
