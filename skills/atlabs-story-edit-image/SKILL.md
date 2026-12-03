@@ -102,7 +102,8 @@ If it's unclear ("fix scene 2's image"), ask which one in the proposal.
 
 ### Step 6: Build the prompt with the user
 
-Read `references/image-prompting.md` and `references/shot-prompting.md`. Then:
+Read `references/image-prompting.md`, `references/shot-prompting.md` and
+`references/cinematography.md`. Then:
 
 1. **Offer options** for what the user didn't say, 2 or 3 each, best first,
    taken from the story, the picture and the shot's place in the cut:
@@ -135,7 +136,11 @@ Read `references/image-prompting.md` and `references/shot-prompting.md`. Then:
   this shot, by name: the story's own. Keep it by leaving `model` out. Don't
   recommend another; list the others only when the user asks to change the
   model. The result names the model that ran.
-- **Resolution and quality:** from the model's entry, with the default marked.
+- **Resolution and quality:** start from the story (`get_story` → `inputs`
+  Resolution, see `references/story-context.md`): suggest the model's option
+  closest to it, else the model's default. Say when it costs more than the
+  default.
+- **Style and aspect ratio:** the story's; leave `image_style_id` out.
 
 ### Step 8: Propose and wait for yes
 
@@ -149,8 +154,10 @@ Send one message with:
 5. **The references** by name ("Mia's portrait").
 6. **The model:** the default for this shot, by name ("[title], the story's
    own model").
-7. **The settings** the user hasn't given, with the default marked:
-   "Resolution: [choices] (default [default])?", filled in from the model's entry.
+7. **The settings, filled in from the story** (step 7), in one block the
+   user can accept with a yes: "Settings from your story: [resolution] (your
+   story is [story's]) · [quality] · the story's style. Say yes, or change
+   any." Give each setting's other choices when asked.
 8. **Credits:** "This uses Atlabs credits; I'll tell you exactly how many, and
    what's left, as soon as it starts."
 

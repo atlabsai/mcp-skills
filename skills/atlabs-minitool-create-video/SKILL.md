@@ -83,6 +83,10 @@ Look at every picture before writing a prompt about it:
 3. If neither works, ask the user what the picture shows and what should
    happen in it. Don't guess.
 
+A video input (a reference video, or a clip to continue): watch it, not just
+its first frame, with the ffmpeg commands in "Check the result" in
+`references/motion-prompting.md` (frames across it and its last frame).
+
 ### Step 4: Check the options
 
 Leave `model` out: Atlabs picks its default. Name a model only when the user
@@ -94,12 +98,22 @@ Call `list_models(tool="generate_video")` once. Note the default model's
 promise the durations, aspect ratios, resolutions and audio the model lists. A duration between two
 of its lengths runs, and is charged, as the next one up: say so before the call.
 
+From the same entry, note `prompt_max_chars` (the prompt's hard limit) and
+`audio`. Then find the model's family in `references/motion-models.md`
+(MiniMax H3, Seedance 2 or Generic): it decides the prompt's shape and
+its house length.
+Note whether it takes a start frame (`start_frame`) or only references.
+Leave `generate_audio` out unless the user asks for sound, or for dialogue
+mode (step 5).
+
 If the files don't fit, the call says how to fix them (trim, upscale,
 reframe). Fix them yourself; only a trim needs the user, to choose the part.
 
 ### Step 5: Build the prompt with the user
 
-Read `references/prompting.md`, "Enhancing the user's idea". Then:
+Read `references/prompting.md` ("Enhancing the user's idea"),
+`references/motion-prompting.md`, `references/cinematography.md` and
+`references/motion-models.md`. Then:
 
 1. **Find what's missing.** A good prompt has five parts: subject, what moves,
    camera, setting and light, pace and mood. Mark which the user already gave.
@@ -107,11 +121,24 @@ Read `references/prompting.md`, "Enhancing the user's idea". Then:
    separate round of questions. For each missing part that matters (usually
    what moves, the camera, and the mood), give 2 or 3 concrete options taken
    from the picture, best first. Don't ask about a part the user already gave.
-3. **Write the enhanced prompt** from the best options: one main action, one
-   named camera move, light and mood. With a start frame, describe only the
-   movement and the camera, not the picture.
-4. **When the user picks or edits** ("2", "drone shot", "make it festive"),
-   rewrite the prompt with their choice and use it.
+   The camera options name the shot size, the angle and one move sized to
+   the duration ("How far a move goes in the clip's length" in
+   `references/cinematography.md`: 3 seconds holds a static camera or a
+   slight push, never wide to close-up).
+3. **Plan it frame by frame** from the best options: a keyframe for every
+   half second with its view, angle and light, the action, the face and what
+   else moves, and how far the move has got ("The timed prompt" in
+   `references/motion-prompting.md`). With a start frame, the keyframes move
+   what the picture shows; with only references or text, the first frame is
+   described in full.
+4. **Write the enhanced prompt** from the plan, in the shape of the model's
+   family (`references/motion-models.md`), keeping the half-second marks,
+   within its house length and `prompt_max_chars`. Count the characters.
+5. **People talking:** if two or more people in it should speak lines,
+   offer dialogue mode as an option (`references/dialogue.md`): the model
+   speaks each line in that person's voice. Only on the user's yes.
+6. **When the user picks or edits** ("2", "drone shot", "make it festive"),
+   rewrite the plan and the prompt with their choice and use it.
 
 ### Step 6: Propose, run and deliver
 
@@ -133,8 +160,17 @@ Read `references/prompting.md`, "Enhancing the user's idea". Then:
 4. Call `get_result` with that `request_id` until it is done. Its answer says
    whether to call again or stop; when it says stop, tell the user the clip
    will appear in their Atlabs library.
-5. In one line, say what was made and the model and options used. Offer 2 or
-   3 next steps: upscale, reframe for another platform, or put it in a story.
+5. **Check the clip** before calling it finished, as "Check the result" in
+   `references/motion-prompting.md` describes (smooth, the people, the
+   action, the camera, light). If you find a problem, name it and offer a
+   fix; a redo charges again, so run it only on the user's yes.
+6. In one line, say what was made, the model and options used, and what the
+   check found. Offer 2 or 3 next steps: upscale, reframe for another
+   platform, or put it in a story.
+
+**Several clips in one request:** propose them together, run the first,
+check it and show the user; only on their yes run the rest, carrying any
+change they asked for into every prompt.
 
 ## Examples
 
@@ -146,17 +182,26 @@ Actions:
 1. `upload_from_browser`, then `get_upload_result` → the photo's `media_id`.
 2. Open its `url` and look: an older woman smiling at a kitchen table.
 3. `list_models(tool="generate_video")` → check the default takes a start frame, and which durations it offers.
-4. Propose: "A 5 second clip. What moves: 1) she looks up and smiles
-   (best), 2) she laughs, 3) a gentle breeze in her hair. Camera: 1) slow push
-   in (best), 2) static, 3) slow orbit. Mood: warm and nostalgic. Prompt: 'She
-   looks up from the table and smiles warmly, a strand of hair moving in a
-   light breeze. Slow push in, soft morning light, warm and nostalgic.' Model:
-   the default's title, plus one alternative. Credits: shown as it starts."
-5. User says "2 for the camera" → the prompt now ends "Static camera, soft
-   morning light, warm and nostalgic."
+4. Propose: "A 5 second clip. What moves: 1) she looks up from the table
+   and her face softens (best), 2) a gentle breeze in her hair, 3) she turns
+   toward the window. Camera: 1) medium shot at eye level, very slow push in
+   (best), 2) static, 3) slow orbit. Mood: warm and nostalgic." Then the
+   prompt in the default model's family shape, with its half-second marks
+   (for a Generic model: "Photoreal live action with restrained natural
+   motion, keeping the exact look, palette and light of the first frame.
+   From 0 to 0.5 seconds, the older woman at the kitchen table rests her
+   hands on her cup as the camera begins a very slow push in. From 0.5 to 1
+   second, her eyes lift from the table... From 4.5 to 5 seconds, she holds
+   her gaze, eyes crinkling warmly, and the camera eases to a stop. A clock
+   ticks softly in the quiet kitchen. No dialogue, no voiceover, no music,
+   no on-screen text."). Model: the default's title, plus one alternative.
+   Credits: shown as it starts.
+5. User says "2 for the camera" → the plan and the prompt now hold a static
+   camera in every half second.
 6. `generate_video` with `start_frame_media_id` and that prompt → "Started:
    [credits_required] credits, [credits_balance] left."
-7. `get_result` until done.
+7. `get_result` until done; check the clip (smooth, her face like the
+   photo, the push eased to a stop).
 
 Result: a 5 second clip in the user's library, built from the user's choices.
 

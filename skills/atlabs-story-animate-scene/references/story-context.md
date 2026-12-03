@@ -29,6 +29,7 @@ products and locations. The story edit tools (`scene_edit_*`) change one shot.
 |---|---|
 | Whether it can be edited | `get_story` → `status`: `COMPLETED` or `NOT_STARTED` can be edited; `IN_PROGRESS` is still generating (`wait_for_story`); `PAUSED` waits on a workflow screen; `FAILED` only on the user's yes |
 | What the story is about, its style and tone | `get_story` → `inputs` (the user's prompt, script, style) and `name` |
+| The story's settings | `get_story` → `aspect_ratio`, and `inputs.steps[].inputs[]` by `label`: Resolution (e.g. 768p), Scene Pace (e.g. Slow), Image Style, Video Model and Image Model ("Automatic" means the editor picks per shot). They are the starting point for every edit's settings |
 | Where the scene sits | `get_story` → `scenes[]` in order: scene N of M |
 | The scenes before and after | `get_story` → their `text` and `duration_seconds` |
 | What is said over the shot | `get_story` → the scene's `text` (its voiceover) |
@@ -41,6 +42,14 @@ products and locations. The story edit tools (`scene_edit_*`) change one shot.
 
 If the scene has several shots and the user didn't say which, ask. If it isn't
 clear which cast members are in the shot, ask.
+
+**Take every file from the story, never from the library.** A shot's picture
+or clip, its neighbours and their earlier versions come from
+`get_story_assets` and `get_scene_assets`; cast portraits from `get_story` →
+`cast[]`. Don't use `list_media` to find them: the library holds every file
+the user ever made, and a file there may be an old version or belong to
+another story. A library file goes in only when the user picks it with
+`pick_media`.
 
 ## Look at the pictures
 
