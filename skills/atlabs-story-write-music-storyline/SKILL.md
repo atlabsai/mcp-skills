@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Writing the storyline needs no connector. Starting the video needs the Atlabs MCP connector (https://mcp.atlabs.ai/mcp) and an Atlabs account with credits."
 metadata:
   author: Atlabs
-  version: 0.1.0
+  version: 0.2.1
   mcp-server: atlabs
 ---
 
